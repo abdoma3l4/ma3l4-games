@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العب | ألعاب معلش</title>
+<meta name="description" content="العب أونلاين من غير تحميل، على ألعاب معلش.">
+<meta name="theme-color" content="#0a0f0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://img.gamemonetize.com" crossorigin>
+<link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin>
+<link rel="preload" href="cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <span class="mark">م</span>
+      <span><b>ألعاب معلش</b><small>العاب مجانية</small></span>
+    </a>
+    <form class="search" id="searchForm" action="index.html" method="get" role="search">
+      <input id="q" name="q" type="search" placeholder="دوّر على لعبة…" aria-label="بحث عن لعبة" autocomplete="off">
+      <span class="ico" aria-hidden="true">🔍</span>
+    </form>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb" style="margin:12px 0 0;font-size:12px;color:#5f7268;font-weight:700">
+    <a href="index.html" style="color:#93a89b">ألعاب معلش</a> / <span id="crumb" dir="ltr"></span>
+  </p>
+
+  <div id="gameBody">
+    <div class="player" id="player">
+      <img class="poster" id="poster" alt="" width="512" height="384">
+      <span class="scrim"></span>
+      <button class="playbtn" id="playBtn" type="button">▶ العب</button>
+      <button class="fs" id="fsBtn" type="button">⛶ شاشة كاملة</button>
+    </div>
+
+    <div class="g-head">
+      <h1 id="gTitle" dir="ltr">…</h1>
+      <span class="g-cat" id="gCat"></span>
+    </div>
+    <p class="g-desc" id="gDesc"></p>
+
+    <div class="g-actions">
+      <a class="btn btn-ghost" id="openTab" href="#" target="_blank" rel="noopener">افتح في تاب جديد</a>
+      <a class="btn btn-ghost" href="index.html">كل الألعاب</a>
+    </div>
+
+    <div class="ad" role="complementary" aria-label="مساحة إعلانية">
+      <span class="tag">إعلان</span>
+      <b>مساحة إعلانية</b>
+      <small>الإعلان هيتحط هنا</small>
+    </div>
+
+    <section class="promo">
+      <div class="promo-card">
+        <div class="promo-head">
+          <span class="mark big">م</span>
+          <div>
+            <h2>معلش في جروبك</h2>
+            <p class="promo-sub">بوت واتساب بيشغّل ألعاب جوه الجروب نفسه.</p>
+          </div>
+        </div>
+        <ul class="feat">
+          <li><span class="fi">🎯</span><div><b>ألعاب جاهزة</b><small>اسامي، قصه، تخمين، فك، حرف، حساب، مسابقة.</small></div></li>
+          <li><span class="fi">🖼️</span><div><b>ملصقات</b><small>حوّل أي صورة أو فيديو لملصق واتساب.</small></div></li>
+        </ul>
+        <!-- TODO: ضع رابط wa.me لرقم البوت هنا -->
+        <a class="btn btn-wa" href="#" data-bot-link>ضيف معلش لجروبك <span>واتساب</span></a>
+      </div>
+    </section>
+  </div>
+
+  <p class="empty" id="missing" hidden>اللعبة دي مش موجودة. <a href="index.html" style="color:#2ee66b">ارجع لكل الألعاب</a></p>
+
+  <section id="relatedWrap">
+    <div class="sec"><h2>ألعاب شبهها</h2><span></span></div>
+    <div class="grid" id="related"></div>
+  </section>
+
+  <footer class="foot">
+    <span>ألعاب معلش · الألعاب من <a href="https://gamemonetize.com/" rel="nofollow noopener" target="_blank">GameMonetize</a></span>
+    <span>© 2026</span>
+  </footer>
+</main>
+
+<noscript><p class="wrap" style="color:#93a89b">الموقع محتاج جافاسكريبت شغال في المتصفح.</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>

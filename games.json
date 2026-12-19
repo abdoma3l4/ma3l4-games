@@ -1,0 +1,290 @@
+{
+ "source": "gamemonetize",
+ "updated": "2026-12-19",
+ "categories": [
+  {
+   "id": "action",
+   "ar": "أكشن"
+  },
+  {
+   "id": "puzzle",
+   "ar": "ألغاز"
+  },
+  {
+   "id": "racing",
+   "ar": "سباقات"
+  },
+  {
+   "id": "sports",
+   "ar": "رياضة"
+  },
+  {
+   "id": "arcade",
+   "ar": "أركيد"
+  },
+  {
+   "id": "2player",
+   "ar": "لاعبين"
+  },
+  {
+   "id": "cooking",
+   "ar": "طبخ"
+  },
+  {
+   "id": "online",
+   "ar": "أونلاين"
+  },
+  {
+   "id": "casual",
+   "ar": "كاجوال"
+  }
+ ],
+ "games": [
+  {
+   "id": "temple-run-2",
+   "title": "Temple Run 2",
+   "cat": "action",
+   "thumb": "https://img.gamemonetize.com/pkyyuilfrqkcdnmrxsg60j22ypk0peje/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/pkyyuilfrqkcdnmrxsg60j22ypk0peje/",
+   "desc": "اهرب في المعبد الملعون، اجمع العملات واقفز فوق العقبات قبل ما يمسكوك.",
+   "tags": [
+    "3D",
+    "Arcade",
+    "Boys"
+   ]
+  },
+  {
+   "id": "drunken-boxing",
+   "title": "Drunken Boxing",
+   "cat": "action",
+   "thumb": "https://img.gamemonetize.com/u7kh677sengcitk8eaib93z7gsiub9f6/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/u7kh677sengcitk8eaib93z7gsiub9f6/",
+   "desc": "ملاكمة مضحكة، اضرب خصمك بسرعة وخد بالك من شريط الطاقة.",
+   "tags": [
+    "2 Player",
+    "2 Player Games",
+    "Boxing"
+   ]
+  },
+  {
+   "id": "tom-jerry-run",
+   "title": "Tom & Jerry Run",
+   "cat": "action",
+   "thumb": "https://img.gamemonetize.com/a6d9kqfsjxbpdktw6p8j11z8bm776t8h/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/a6d9kqfsjxbpdktw6p8j11z8bm776t8h/",
+   "desc": "توم وجيري في جري مالوش آخر، اجري واقفز واجمع النقط.",
+   "tags": [
+    ".io",
+    "3D",
+    "3D Games"
+   ]
+  },
+  {
+   "id": "happy-glass",
+   "title": "Happy Glass",
+   "cat": "puzzle",
+   "thumb": "https://img.gamemonetize.com/dayksem3hjbea9vsbklh6wqi213w9121/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/dayksem3hjbea9vsbklh6wqi213w9121/",
+   "desc": "ارسم خطوط توصل المية للكوب من غير ما تنسكب.",
+   "tags": [
+    "Boys",
+    "Click",
+    "Draw"
+   ]
+  },
+  {
+   "id": "love-balls-2d",
+   "title": "Love Balls 2D",
+   "cat": "puzzle",
+   "thumb": "https://img.gamemonetize.com/1l6pgl750zi41o2cktmkmr71dntshaej/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/1l6pgl750zi41o2cktmkmr71dntshaej/",
+   "desc": "ارسم خطوط بسيطة تخلي الكورتين يوصلوا لبعض.",
+   "tags": [
+    "Adventure",
+    "Arcade",
+    "Ball"
+   ]
+  },
+  {
+   "id": "pull-him-out-online",
+   "title": "Pull Him Out Online",
+   "cat": "puzzle",
+   "thumb": "https://img.gamemonetize.com/mhqkw9a80at8pnqcc6jj2uiii5chfai1/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/mhqkw9a80at8pnqcc6jj2uiii5chfai1/",
+   "desc": "فكّ الراجل من الفخ، اسحب المشابك بالترتيب الصح.",
+   "tags": [
+    "Adventure",
+    "Boys",
+    "Girls"
+   ]
+  },
+  {
+   "id": "subway-surfers-in-berlin",
+   "title": "Subway Surfers In Berlin",
+   "cat": "racing",
+   "thumb": "https://img.gamemonetize.com/ese52z6zggy691j61gpdwtv2me3rjduy/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/ese52z6zggy691j61gpdwtv2me3rjduy/",
+   "desc": "اجري في شوارع برلين، اركب القطر واهرب من المفتش.",
+   "tags": [
+    "3D",
+    "3D Games",
+    "Adventure"
+   ]
+  },
+  {
+   "id": "ultimate-flying-car",
+   "title": "Ultimate Flying Car",
+   "cat": "racing",
+   "thumb": "https://img.gamemonetize.com/yqbipdebtjz8q97zamh7utwjdrs1bh1e/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/yqbipdebtjz8q97zamh7utwjdrs1bh1e/",
+   "desc": "عربية طايرة في المدينة، طير وعدّي الحواجز.",
+   "tags": [
+    "2 Player",
+    "2 Player Games",
+    "Driving"
+   ]
+  },
+  {
+   "id": "hoop-stars",
+   "title": "Hoop Stars",
+   "cat": "sports",
+   "thumb": "https://img.gamemonetize.com/8wl1o0fch6z6d1tz3ottmauzgoyufw1p/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/8wl1o0fch6z6d1tz3ottmauzgoyufw1p/",
+   "desc": "باسكت بالمقلوب، سجّل أكتر من اللي قصادك.",
+   "tags": [
+    ".io",
+    ".io Games",
+    "Sport"
+   ]
+  },
+  {
+   "id": "ronaldo-kick-run",
+   "title": "Ronaldo Kick Run",
+   "cat": "sports",
+   "thumb": "https://img.gamemonetize.com/nfi0vtpni37e0u6q9ypi10ramfa58lgv/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/nfi0vtpni37e0u6q9ypi10ramfa58lgv/",
+   "desc": "اجري بالكورة وسجّل أهداف في مسار سريع.",
+   "tags": [
+    "Football",
+    "run",
+    "Subway Surfers"
+   ]
+  },
+  {
+   "id": "golf-battle",
+   "title": "Golf Battle",
+   "cat": "sports",
+   "thumb": "https://img.gamemonetize.com/w0ij1igcyt8yd96ppelksxcwulp0inye/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/w0ij1igcyt8yd96ppelksxcwulp0inye/",
+   "desc": "جولف سريع، ضرب الكورة في أقل عدد ضربات.",
+   "tags": [
+    "3D",
+    "Action",
+    "Boys"
+   ]
+  },
+  {
+   "id": "12-minibattles",
+   "title": "12 MiniBattles",
+   "cat": "arcade",
+   "thumb": "https://img.gamemonetize.com/nuiyi3o2g6fktyjda55g42v3qe5a3hbq/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/nuiyi3o2g6fktyjda55g42v3qe5a3hbq/",
+   "desc": "12 لعبة صغيرة للاعبين على نفس الموبايل، كل واحد من ناحية.",
+   "tags": [
+    "2 Player",
+    "2 Player Games",
+    "2D"
+   ]
+  },
+  {
+   "id": "among-us-online-edition",
+   "title": "Among Us Online Edition",
+   "cat": "arcade",
+   "thumb": "https://img.gamemonetize.com/luye5rleios737wp2o9wjq7h577gl937/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/luye5rleios737wp2o9wjq7h577gl937/",
+   "desc": "العب دور الأمبوستر في المركبة، خبّي نفسك واقتل واحد واحد.",
+   "tags": [
+    "1 Player",
+    "Action",
+    "Arcade"
+   ]
+  },
+  {
+   "id": "pizzaiolo",
+   "title": "Pizzaiolo!",
+   "cat": "cooking",
+   "thumb": "https://img.gamemonetize.com/pgyfqv0mxumjc6t71kv524bg7ak48cby/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/pgyfqv0mxumjc6t71kv524bg7ak48cby/",
+   "desc": "اعمل البيتزا للزباين قبل ما الوقت يخلص.",
+   "tags": [
+    "Casual",
+    "Cook",
+    "Cooking"
+   ]
+  },
+  {
+   "id": "sushi-chef",
+   "title": "Sushi Chef",
+   "cat": "cooking",
+   "thumb": "https://img.gamemonetize.com/p0elhs3sbhslkpqz6xi8hxtcpue7tm3n/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/p0elhs3sbhslkpqz6xi8hxtcpue7tm3n/",
+   "desc": "حضّر السوشي بسرعة وخدم الزباين.",
+   "tags": [
+    "Adventure",
+    "Brain",
+    "Classic"
+   ]
+  },
+  {
+   "id": "squid-game-online-multiplayer",
+   "title": "Squid Game Online Multiplayer",
+   "cat": "online",
+   "thumb": "https://img.gamemonetize.com/f9kc49j4awgatd4pl3yfnns0bu0lcz4c/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/f9kc49j4awgatd4pl3yfnns0bu0lcz4c/",
+   "desc": "الضوء الأحمر والأخضر أونلاين، اجري واقف في وقته.",
+   "tags": [
+    ".io",
+    ".io Games",
+    "3D"
+   ]
+  },
+  {
+   "id": "minestrike-fun",
+   "title": "MineStrike.fun",
+   "cat": "online",
+   "thumb": "https://img.gamemonetize.com/bgkaq5jchbya9rff5jw6gnkwceukg16s/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/bgkaq5jchbya9rff5jw6gnkwceukg16s/",
+   "desc": "شوتر ستايل ماينكرافت أونلاين، العب مع ناس على السيرفر.",
+   "tags": [
+    ".io",
+    ".io Games",
+    "2D"
+   ]
+  },
+  {
+   "id": "zigzag-snow-mountain",
+   "title": "ZigZag Snow Mountain",
+   "cat": "casual",
+   "thumb": "https://img.gamemonetize.com/s94xp6bhitgjcptd98dyph9u5m7i922m/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/s94xp6bhitgjcptd98dyph9u5m7i922m/",
+   "desc": "حرّك السكي في مسار متعرج على الجبل من غير ما تقع.",
+   "tags": [
+    ".io Games",
+    "2 Player Games",
+    "3D Games"
+   ]
+  },
+  {
+   "id": "gang-fall-party",
+   "title": "Gang Fall Party",
+   "cat": "2player",
+   "thumb": "https://img.gamemonetize.com/i7uarc0zpakotfo600u3t1j18vdzan26/512x384.jpg",
+   "embed": "https://html5.gamemonetize.co/i7uarc0zpakotfo600u3t1j18vdzan26/",
+   "desc": "لعبة تجمّع للاعبين، ارمي التاني برة المنصة.",
+   "tags": [
+    "2 Player",
+    "2 Player Games"
+   ]
+  }
+ ]
+}
