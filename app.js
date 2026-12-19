@@ -265,7 +265,7 @@
   });
 })();
 
-/* ---------- خانات الإعلانات: بتتحمّل من /ads.json عشان تتغير من غير إعادة بناء ---------- */
+/* ---------- خانات الإعلانات: بتتحمّل من /ads.json، واحدة ورا التانية ---------- */
 (function () {
   "use strict";
   var mk = function (kind, code) {
@@ -279,14 +279,9 @@
         n.setAttribute(s.attributes[i].name, s.attributes[i].value);
       }
       n.text = s.text;
+      n.async = false;
       s.parentNode.replaceChild(n, s);
     });
-    var rendered = function (el) {
-      return !!(el.querySelector("iframe, img, ins, canvas, video") || el.offsetHeight > 40);
-    };
-    setTimeout(function () {
-      if (!rendered(d)) d.parentNode && d.parentNode.removeChild(d);
-    }, 4500);
     return d;
   };
   var load = function () {
@@ -296,31 +291,41 @@
       if (!cfg) return;
       var wrap = document.querySelector("main.wrap");
       if (!wrap) return;
-      if (cfg.top) wrap.insertBefore(mk("top", cfg.top), wrap.firstChild);
-      if (cfg.inline) {
-        var host = document.querySelector(".most") || document.querySelector(".grid");
-        if (host && host.parentNode) {
-          host.parentNode.insertBefore(mk("inline", cfg.inline), host);
-        }
-      }
-      if (cfg.inline2) {
-        var grid = document.querySelector(".grid");
-        if (grid && grid.parentNode) {
-          grid.parentNode.insertBefore(mk("inline", cfg.inline2), grid.nextSibling);
-        }
-      }
-      if (cfg.wide) {
-        var foot = document.querySelector(".foot");
-        if (foot && foot.parentNode) {
-          foot.parentNode.insertBefore(mk("wide", cfg.wide), foot);
-        }
-      }
-      if (cfg.game) {
+      var jobs = [];
+      if (cfg.top) jobs.push({ kind: "top", code: cfg.top, pos: function () { return { p: wrap, b: wrap.firstChild }; } });
+      if (cfg.inline) jobs.push({ kind: "inline", code: cfg.inline, pos: function () {
+        var h = document.querySelector(".most") || document.querySelector(".grid");
+        return h ? { p: h.parentNode, b: h } : null;
+      } });
+      if (cfg.inline2) jobs.push({ kind: "inline", code: cfg.inline2, pos: function () {
+        var g = document.querySelector(".grid");
+        return g ? { p: g.parentNode, b: g.nextSibling } : null;
+      } });
+      if (cfg.game) jobs.push({ kind: "game", code: cfg.game, pos: function () {
         var pb = document.querySelector(".playbar");
-        if (pb && pb.parentNode) {
-          pb.parentNode.insertBefore(mk("game", cfg.game), pb.nextSibling);
-        }
-      }
+        return pb ? { p: pb.parentNode, b: pb.nextSibling } : null;
+      } });
+      if (cfg.wide) jobs.push({ kind: "wide", code: cfg.wide, pos: function () {
+        var f = document.querySelector(".foot");
+        return f ? { p: f.parentNode, b: f } : null;
+      } });
+      var run = function () {
+        var job = jobs.shift();
+        if (!job) return;
+        var where = job.pos();
+        if (!where) { run(); return; }
+        var el = mk(job.kind, job.code);
+        where.p.insertBefore(el, where.b || null);
+        var tries = 0;
+        var t = setInterval(function () {
+          tries++;
+          if (el.querySelector("iframe") || tries > 10) {
+            clearInterval(t);
+            setTimeout(run, 400);
+          }
+        }, 250);
+      };
+      run();
     }).catch(function () {});
   };
   if (document.readyState === "loading") {
