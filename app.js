@@ -295,7 +295,7 @@
     var finish = function () {
       if (finished) return;
       finished = true;
-      if (!el.querySelector("iframe, ins, img") && !el.textContent.replace(/\s/g, "")) el.style.minHeight = "0px";
+      if (!el.querySelector("iframe, ins, img")) { el.style.minHeight = "0px"; el.style.display = "none"; }
       setTimeout(done, 250);
     };
     parts.cfg.forEach(function (s) {
@@ -312,7 +312,7 @@
       n.onload = n.onerror = function () { pending--; if (pending <= 0) finish(); };
       el.appendChild(n);
     });
-    setTimeout(finish, 6000);
+    setTimeout(finish, 20000);
   };
   var load = function () {
     fetch("/ads.json", { cache: "no-store" }).then(function (r) {
