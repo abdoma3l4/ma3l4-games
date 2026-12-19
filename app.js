@@ -293,7 +293,8 @@
       if (!wrap) return;
       var jobs = [];
       if (cfg.top) jobs.push({ kind: "top", code: cfg.top, pos: function () { return { p: wrap, b: wrap.firstChild }; } });
-      if (cfg.inline) jobs.push({ kind: "inline", code: cfg.inline, pos: function () {
+      var isGamePage = !!document.querySelector(".playbar");
+      if (cfg.inline && !isGamePage) jobs.push({ kind: "inline", code: cfg.inline, pos: function () {
         var h = document.querySelector(".most") || document.querySelector(".grid");
         return h ? { p: h.parentNode, b: h } : null;
       } });
