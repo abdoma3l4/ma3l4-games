@@ -291,6 +291,7 @@
     var h = 0;
     parts.cfg.forEach(function (s) { var m = /['"]height['"]\s*:\s*(\d+)/.exec(s.text || ""); if (m) h = parseInt(m[1], 10) || 0; });
     if (h) el.style.minHeight = h + "px";
+    if (job.kind === "inline") el.style.margin = "26px 0";
     // نفضل نراقب الخانة: أي إعلان يظهر في أي وقت تفضل ظاهرة، والخانة الفاضية تتقفل بعد شوية
     var finished = false;
     var settledAt = 0;
@@ -326,8 +327,11 @@
       var jobs = [];
       if (topCode) jobs.push({ kind: "top", code: topCode, pos: function () { return { p: wrap, b: wrap.firstChild }; } });
       if (cfg.inline && !isGamePage) jobs.push({ kind: "inline", code: cfg.inline, pos: function () {
-        var h = document.querySelector(".most") || document.querySelector(".grid");
-        return h ? { p: h.parentNode, b: h } : null;
+        // المربع ٣٠٠×٢٥٠ بين صف «الأكثر لعبًا اليوم» وشبكة الألعاب، مش لازق في البانر العلوي
+        var g = document.getElementById("grid") || document.querySelector(".grid");
+        if (g) return { p: g.parentNode, b: g };
+        var m = document.querySelector(".most");
+        return m ? { p: m.parentNode, b: m.nextSibling } : null;
       } });
       if (cfg.inline2) jobs.push({ kind: "inline", code: cfg.inline2, pos: function () {
         var g = document.querySelector(".grid");
