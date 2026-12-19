@@ -4,6 +4,10 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
 
   /* ---------- تفضيلات الزائر: محفوظة في المتصفح بس ---------- */
   var KEY = "ma3l4.v1";
@@ -39,6 +43,32 @@
     return best;
   };
 
+  /* ---------- فهرس الألعاب: بيتحمّل مرة واحدة وقت الحاجة ---------- */
+  var indexPromise = null, IDX = null;
+  var loadIndex = function () {
+    if (!indexPromise) {
+      indexPromise = fetch("/games-index.json").then(function (r) { return r.json(); }).then(function (d) {
+        var cats = {};
+        (d.c || []).forEach(function (c) { cats[c.id] = c.ar; });
+        IDX = { cats: cats, games: (d.g || []).map(function (a) {
+          return { id: a[0], title: a[1], cat: a[2], thumb: a[3] };
+        }) };
+        return IDX;
+      }).catch(function () { return null; });
+    }
+    return indexPromise;
+  };
+
+  var cardHTML = function (g, cats) {
+    var hay = (g.title + " " + (cats[g.cat] || "")).toLowerCase();
+    return '<a class="card" href="/games/' + esc(g.id) + '/" data-search="' + esc(hay) + '">' +
+      '<div class="thumb"><img src="' + esc(g.thumb) + '" alt="' + esc(g.title) +
+      '" width="512" height="384" loading="lazy" decoding="async">' +
+      '<span class="play" aria-hidden="true"><i>▶</i></span></div>' +
+      '<div class="name"><span dir="ltr">' + esc(g.title) + '</span></div>' +
+      '<div class="cat">' + esc(cats[g.cat] || "") + '</div></a>';
+  };
+
   /* ---------- التصنيف المفضّل أول الشرايط ---------- */
   var chipsNav = $(".chips");
   var fav = favouriteCat();
@@ -49,96 +79,121 @@
     }
   }
 
-  /* ---------- بحث في الرئيسية + صف «كملت من هنا» ---------- */
+  /* ---------- الشبكة: تحميل بالتدريج + بحث + صف «كملت من هنا» ---------- */
   var grid = $("#grid");
   if (grid) {
-    var input = $("#q");
-    var cards = $$(".card", grid);
+    var PAGE = 24;
+    var cat = grid.getAttribute("data-cat") || "";
+    var total = parseInt(grid.getAttribute("data-total"), 10) || 0;
     var countEl = $("#count");
     var emptyEl = $("#empty");
+    var moreBtn = $("#more");
     var resumeSec = $("#resume");
     var resumeRow = $("#resumeRow");
-    var hasResume = false;
+    var input = $("#q");
+    var staticHTML = grid.innerHTML;
+    var rendered = {};
+    var searching = false;
 
-    /* آخر لعبة لعبها: بنعيد استخدام الكارت الموجود في الشبكة بدل ما نكرر بيانات */
-    var last = store.get().last;
-    if (resumeSec && resumeRow && last && last.id) {
-      var lastCard = null;
-      cards.forEach(function (c) {
-        if (!lastCard && c.getAttribute("href") === "/games/" + last.id + "/") lastCard = c;
+    var markRendered = function () {
+      $$(".card", grid).forEach(function (c) {
+        var m = /\/games\/([^\/]+)\//.exec(c.getAttribute("href") || "");
+        if (m) rendered[m[1]] = 1;
       });
-      if (lastCard) {
-        var srcImg = lastCard.querySelector("img");
-        var srcName = lastCard.querySelector(".name");
-        var srcCat = lastCard.querySelector(".cat");
+    };
+    var renderedCount = function () { return Object.keys(rendered).length; };
+    var setCount = function (n) { if (countEl) countEl.textContent = n + " لعبة"; };
 
-        var a = document.createElement("a");
-        a.className = "resume-card";
-        a.href = lastCard.getAttribute("href");
+    markRendered();
 
-        var thumb = document.createElement("div");
-        thumb.className = "resume-thumb";
-        var im = document.createElement("img");
-        im.src = srcImg ? srcImg.getAttribute("src") : "";
-        im.alt = srcImg ? srcImg.getAttribute("alt") || "" : "";
-        im.width = 512;
-        im.height = 384;
-        im.loading = "lazy";
-        im.decoding = "async";
-        thumb.appendChild(im);
-
-        var txt = document.createElement("div");
-        txt.className = "resume-txt";
-        var b = document.createElement("b");
-        b.setAttribute("dir", "ltr");
-        b.textContent = srcName ? srcName.textContent : last.id;
-        var small = document.createElement("small");
-        small.textContent = srcCat ? srcCat.textContent : "";
-        txt.appendChild(b);
-        if (small.textContent) txt.appendChild(small);
-
-        var go = document.createElement("span");
-        go.className = "resume-go";
-        go.textContent = "▶ كمّل";
-
-        a.appendChild(thumb);
-        a.appendChild(txt);
-        a.appendChild(go);
-        resumeRow.appendChild(a);
-
-        hasResume = true;
-        resumeSec.hidden = false;
-      }
-    }
-
-    var apply = function (q) {
-      var term = (q || "").trim().toLowerCase();
-      var shown = 0;
-      cards.forEach(function (c) {
-        var hay = c.getAttribute("data-search") || "";
-        var ok = !term || hay.indexOf(term) !== -1;
-        c.hidden = !ok;
-        if (ok) shown++;
-      });
-      if (countEl) countEl.textContent = shown + " لعبة";
-      if (emptyEl) emptyEl.hidden = shown !== 0;
-      if (resumeSec && hasResume) resumeSec.hidden = !!term;
+    var syncMore = function () {
+      if (!moreBtn) return;
+      moreBtn.hidden = searching || renderedCount() >= total;
     };
 
-    if (input) {
-      var params = new URLSearchParams(location.search);
-      var initial = params.get("q") || "";
-      if (initial) { input.value = initial; apply(initial); }
-
-      input.addEventListener("input", function () {
-        apply(input.value);
-        var q = input.value.trim();
-        history.replaceState(null, "", q ? "/?q=" + encodeURIComponent(q) : "/");
+    /* زرار «شوف المزيد» */
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        moreBtn.disabled = true;
+        loadIndex().then(function (idx) {
+          if (!idx) return;
+          var pool = idx.games.filter(function (g) { return (!cat || g.cat === cat) && !rendered[g.id]; });
+          var chunk = pool.slice(0, PAGE);
+          var html = chunk.map(function (g) { return cardHTML(g, idx.cats); }).join("");
+          grid.insertAdjacentHTML("beforeend", html);
+          chunk.forEach(function (g) { rendered[g.id] = 1; });
+          moreBtn.disabled = false;
+          syncMore();
+          if (!chunk.length) moreBtn.hidden = true;
+        });
       });
     }
 
-    var form = $("#searchForm");
-    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+    /* البحث: بيشتغل على كل الألعاب من الفهرس، مش على اللي ظاهر بس */
+    var restoreStatic = function () {
+      searching = false;
+      grid.innerHTML = staticHTML;
+      rendered = {};
+      markRendered();
+      setCount(total);
+      if (emptyEl) emptyEl.hidden = true;
+      if (resumeSec) resumeSec.hidden = false;
+      syncMore();
+    };
+
+    var runSearch = function (term) {
+      if (!term) { restoreStatic(); return; }
+      searching = true;
+      loadIndex().then(function (idx) {
+        if (!idx) return;
+        var hits = idx.games.filter(function (g) {
+          return (g.title + " " + (idx.cats[g.cat] || "")).toLowerCase().indexOf(term) !== -1;
+        }).slice(0, 60);
+        grid.innerHTML = hits.map(function (g) { return cardHTML(g, idx.cats); }).join("");
+        setCount(hits.length);
+        if (emptyEl) emptyEl.hidden = hits.length !== 0;
+        if (resumeSec) resumeSec.hidden = true;
+        if (moreBtn) moreBtn.hidden = true;
+      });
+    };
+
+    if (input && !cat) {
+      var params = new URLSearchParams(location.search);
+      var initial = (params.get("q") || "").trim();
+      if (initial) { input.value = initial; runSearch(initial.toLowerCase()); }
+      var t = null;
+      input.addEventListener("input", function () {
+        var term = input.value.trim().toLowerCase();
+        clearTimeout(t);
+        t = setTimeout(function () { runSearch(term); }, 140);
+        history.replaceState(null, "", term ? "/?q=" + encodeURIComponent(term) : "/");
+      });
+      var form = $("#searchForm");
+      if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+    }
+
+    /* صف «كملت من هنا» */
+    var last = store.get().last;
+    if (resumeSec && resumeRow && last && last.id) {
+      loadIndex().then(function (idx) {
+        if (!idx) return;
+        var game = null;
+        for (var i = 0; i < idx.games.length; i++) {
+          if (idx.games[i].id === last.id) { game = idx.games[i]; break; }
+        }
+        if (!game) return;
+        resumeRow.innerHTML =
+          '<a class="resume-card" href="/games/' + esc(game.id) + '/">' +
+          '<div class="resume-thumb"><img src="' + esc(game.thumb) + '" alt="' + esc(game.title) +
+          '" width="512" height="384" loading="lazy" decoding="async"></div>' +
+          '<div class="resume-txt"><b dir="ltr">' + esc(game.title) + '</b><small>' +
+          esc(idx.cats[game.cat] || "") + '</small></div>' +
+          '<span class="resume-go">▶ كمّل</span></a>';
+        resumeSec.hidden = searching;
+      });
+    }
+
+    syncMore();
   }
 
   /* ---------- تشغيل اللعبة في صفحة اللعبة ---------- */
