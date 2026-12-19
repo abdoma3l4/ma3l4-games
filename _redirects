@@ -1,0 +1,3 @@
+# روابط نضيفة لصفحات الألعاب والتصنيفات
+/games/:slug/  /game-:slug.html  200
+/c/:cat/      /cat-:cat.html     200
