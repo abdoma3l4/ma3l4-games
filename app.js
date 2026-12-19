@@ -291,36 +291,26 @@
     var h = 0;
     parts.cfg.forEach(function (s) { var m = /['"]height['"]\s*:\s*(\d+)/.exec(s.text || ""); if (m) h = parseInt(m[1], 10) || 0; });
     if (h) el.style.minHeight = h + "px";
+    // نفضل نراقب الخانة: أي إعلان يظهر في أي وقت تفضل ظاهرة، والخانة الفاضية تتقفل بعد شوية
     var finished = false;
+    var settledAt = 0;
     var hasAd = function () { return !!el.querySelector("iframe, ins, img"); };
-    // لو الإعلان ظهر بعد ما الخانة اتقفلت، نرجّعها تاني
-    var mo = new MutationObserver(function () {
-      if (hasAd()) { el.style.display = ""; el.style.minHeight = h ? h + "px" : ""; }
-    });
-    mo.observe(el, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); }, 90000);
+    var tick = setInterval(function () {
+      if (hasAd()) {
+        el.style.display = "";
+        el.style.minHeight = h ? h + "px" : "";
+      } else if (settledAt && Date.now() - settledAt > 5000) {
+        el.style.minHeight = "0px";
+        el.style.display = "none";
+      }
+    }, 800);
+    setTimeout(function () { clearInterval(tick); }, 120000);
     var finish = function () {
       if (finished) return;
       finished = true;
-      setTimeout(function () {
-        if (!hasAd()) { el.style.minHeight = "0px"; el.style.display = "none"; }
-        done();
-      }, 2500);
+      settledAt = Date.now();
+      setTimeout(done, 250);
     };
-    parts.cfg.forEach(function (s) {
-      var c = document.createElement("script");
-      c.text = s.text;
-      el.appendChild(c);
-    });
-    if (!parts.src.length) { finish(); return; }
-    var pending = parts.src.length;
-    parts.src.forEach(function (s) {
-      var n = document.createElement("script");
-      for (var i = 0; i < s.attributes.length; i++) n.setAttribute(s.attributes[i].name, s.attributes[i].value);
-      n.async = false;
-      n.onload = n.onerror = function () { pending--; if (pending <= 0) finish(); };
-      el.appendChild(n);
-    });
     setTimeout(finish, 20000);
   };
   var load = function () {
