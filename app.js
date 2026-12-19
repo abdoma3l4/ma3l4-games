@@ -292,11 +292,20 @@
     parts.cfg.forEach(function (s) { var m = /['"]height['"]\s*:\s*(\d+)/.exec(s.text || ""); if (m) h = parseInt(m[1], 10) || 0; });
     if (h) el.style.minHeight = h + "px";
     var finished = false;
+    var hasAd = function () { return !!el.querySelector("iframe, ins, img"); };
+    // لو الإعلان ظهر بعد ما الخانة اتقفلت، نرجّعها تاني
+    var mo = new MutationObserver(function () {
+      if (hasAd()) { el.style.display = ""; el.style.minHeight = h ? h + "px" : ""; }
+    });
+    mo.observe(el, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 90000);
     var finish = function () {
       if (finished) return;
       finished = true;
-      if (!el.querySelector("iframe, ins, img")) { el.style.minHeight = "0px"; el.style.display = "none"; }
-      setTimeout(done, 250);
+      setTimeout(function () {
+        if (!hasAd()) { el.style.minHeight = "0px"; el.style.display = "none"; }
+        done();
+      }, 2500);
     };
     parts.cfg.forEach(function (s) {
       var c = document.createElement("script");
