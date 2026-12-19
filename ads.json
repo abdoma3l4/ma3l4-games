@@ -6,5 +6,5 @@
  "wide": "",
  "game": "<script>\n  atOptions = {\n    'key' : 'b292c3ade1042dc47229d66630d1191b',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/b292c3ade1042dc47229d66630d1191b\"></script>",
  "native": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/6657162e17de952238e47498ff6ace46\"></script>\n<div id=\"container-6657162e17de952238e47498ff6ace46\"></div>",
- "socialbar": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/38b05b18c35a0c5815b0dcf56fc9e737\"></script>"
+ "socialbar": ""
 }
