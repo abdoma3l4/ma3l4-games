@@ -264,25 +264,55 @@
     });
   });
 })();
-
 /* ---------- خانات الإعلانات: بتتحمّل من /ads.json، واحدة ورا التانية ---------- */
 (function () {
   "use strict";
-  var mk = function (kind, code) {
-    var d = document.createElement("div");
-    d.className = "adslot adslot-" + kind;
-    d.setAttribute("data-slot", kind);
-    d.innerHTML = code;
-    Array.prototype.slice.call(d.querySelectorAll("script")).forEach(function (s) {
-      var n = document.createElement("script");
-      for (var i = 0; i < s.attributes.length; i++) {
-        n.setAttribute(s.attributes[i].name, s.attributes[i].value);
-      }
-      n.text = s.text;
-      n.async = false;
-      s.parentNode.replaceChild(n, s);
+  // أدستيرا: كل بانر بيقرا متغير عام اسمه atOptions وقت ما سكربت التحميل بتاعه بيشتغل.
+  // عشان كده بنشغّلهم واحد ورا التاني: ننفّذ الإعداد، نحمّل السكربت، نستنى يخلص، وبعدها اللي بعده.
+  var split = function (code) {
+    var box = document.createElement("div");
+    box.innerHTML = code;
+    var scripts = Array.prototype.slice.call(box.querySelectorAll("script"));
+    var cfg = scripts.filter(function (s) { return !s.src; });
+    var src = scripts.filter(function (s) { return !!s.src; });
+    scripts.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
+    return { rest: box, cfg: cfg, src: src };
+  };
+  var runJob = function (job, done) {
+    var where = job.pos();
+    if (!where) { done(); return; }
+    var parts = split(job.code);
+    var el = document.createElement("div");
+    el.className = "adslot adslot-" + job.kind;
+    el.setAttribute("data-slot", job.kind);
+    while (parts.rest.firstChild) el.appendChild(parts.rest.firstChild);
+    where.p.insertBefore(el, where.b || null);
+    // نحجز مساحة البانر من الأول (مفيش قفزة في الصفحة)، ولو مفيش إعلان نلغي الحجز
+    var h = 0;
+    parts.cfg.forEach(function (s) { var m = /['"]height['"]\s*:\s*(\d+)/.exec(s.text || ""); if (m) h = parseInt(m[1], 10) || 0; });
+    if (h) el.style.minHeight = h + "px";
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      if (!el.querySelector("iframe, ins, img") && !el.textContent.replace(/\s/g, "")) el.style.minHeight = "0px";
+      setTimeout(done, 250);
+    };
+    parts.cfg.forEach(function (s) {
+      var c = document.createElement("script");
+      c.text = s.text;
+      el.appendChild(c);
     });
-    return d;
+    if (!parts.src.length) { finish(); return; }
+    var pending = parts.src.length;
+    parts.src.forEach(function (s) {
+      var n = document.createElement("script");
+      for (var i = 0; i < s.attributes.length; i++) n.setAttribute(s.attributes[i].name, s.attributes[i].value);
+      n.async = false;
+      n.onload = n.onerror = function () { pending--; if (pending <= 0) finish(); };
+      el.appendChild(n);
+    });
+    setTimeout(finish, 6000);
   };
   var load = function () {
     fetch("/ads.json", { cache: "no-store" }).then(function (r) {
@@ -291,9 +321,11 @@
       if (!cfg) return;
       var wrap = document.querySelector("main.wrap");
       if (!wrap) return;
-      var jobs = [];
-      if (cfg.top) jobs.push({ kind: "top", code: cfg.top, pos: function () { return { p: wrap, b: wrap.firstChild }; } });
       var isGamePage = !!document.querySelector(".playbar");
+      var wideScreen = window.matchMedia("(min-width: 900px)").matches;
+      var topCode = (cfg.top || cfg.topWide) ? (wideScreen ? (cfg.topWide || cfg.top) : (cfg.top || cfg.topWide)) : "";
+      var jobs = [];
+      if (topCode) jobs.push({ kind: "top", code: topCode, pos: function () { return { p: wrap, b: wrap.firstChild }; } });
       if (cfg.inline && !isGamePage) jobs.push({ kind: "inline", code: cfg.inline, pos: function () {
         var h = document.querySelector(".most") || document.querySelector(".grid");
         return h ? { p: h.parentNode, b: h } : null;
@@ -306,7 +338,7 @@
         var pb = document.querySelector(".playbar");
         return pb ? { p: pb.parentNode, b: pb.nextSibling } : null;
       } });
-      if (cfg.wide) jobs.push({ kind: "wide", code: cfg.wide, pos: function () {
+      if (cfg.wide && !topCode) jobs.push({ kind: "wide", code: cfg.wide, pos: function () {
         var f = document.querySelector(".foot");
         return f ? { p: f.parentNode, b: f } : null;
       } });
@@ -319,23 +351,12 @@
       if (cfg.socialbar) jobs.push({ kind: "social", code: cfg.socialbar, pos: function () {
         return { p: document.body, b: null };
       } });
-      var run = function () {
+      var next = function () {
         var job = jobs.shift();
         if (!job) return;
-        var where = job.pos();
-        if (!where) { run(); return; }
-        var el = mk(job.kind, job.code);
-        where.p.insertBefore(el, where.b || null);
-        var tries = 0;
-        var t = setInterval(function () {
-          tries++;
-          if (el.querySelector("iframe") || tries > 10) {
-            clearInterval(t);
-            setTimeout(run, 400);
-          }
-        }, 250);
+        runJob(job, next);
       };
-      run();
+      next();
     }).catch(function () {});
   };
   if (document.readyState === "loading") {
