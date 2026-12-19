@@ -301,3 +301,9 @@ img{max-width:100%}
   .adslot-wide:empty{display:none}
 }
 .adslot-wide:has(iframe){min-height:90px}
+
+/* ---------- إعلان Native (بين المحتوى) وشريط Social (عائم) ---------- */
+.adslot-native{min-height:0;border:0;background:transparent;display:block}
+.adslot-native:empty{display:none}
+.adslot-native > div{width:100%}
+.adslot-social{display:none}

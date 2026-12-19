@@ -310,6 +310,15 @@
         var f = document.querySelector(".foot");
         return f ? { p: f.parentNode, b: f } : null;
       } });
+      if (cfg.native) jobs.push({ kind: "native", code: cfg.native, pos: function () {
+        var g = document.querySelector(".g-actions");
+        if (g) return { p: g.parentNode, b: g.nextSibling };
+        var grid = document.querySelector(".grid");
+        return grid ? { p: grid.parentNode, b: grid.nextSibling } : null;
+      } });
+      if (cfg.socialbar) jobs.push({ kind: "social", code: cfg.socialbar, pos: function () {
+        return { p: document.body, b: null };
+      } });
       var run = function () {
         var job = jobs.shift();
         if (!job) return;
