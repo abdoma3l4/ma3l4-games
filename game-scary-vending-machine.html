@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin>
 <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin>
 <link rel="preload" href="/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Scary Vending Machine", "description": "Scary Vending Machine لعبة طبخ ممتعة: جهّز الأوردرات في الوقت، والعبها أونلاين مجانًا.", "inLanguage": "ar", "url": "https://ma3l4.online/games/scary-vending-machine/", "image": {"@type": "ImageObject", "url": "https://img.gamemonetize.com/pye3cyuqan6c3iztumkqeapvju73qc3m/512x384.jpg", "width": 512, "height": 384, "caption": "لعبة Scary Vending Machine — طبخ أونلاين مجانًا", "name": "لعبة Scary Vending Machine — طبخ أونلاين مجانًا"}, "genre": "طبخ", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ma3l4.online/"}, {"@type": "ListItem", "position": 2, "name": "ألعاب طبخ", "item": "https://ma3l4.online/c/cooking/"}, {"@type": "ListItem", "position": 3, "name": "Scary Vending Machine", "item": "https://ma3l4.online/games/scary-vending-machine/"}]}]</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
       <span class="ico" aria-hidden="true">🔍</span>
     </form>
   </div>
-  <nav class="chips" id="chips" aria-label="التصنيفات"><a class="chip" href="/c/action/">أكشن</a><a class="chip" href="/c/puzzle/">ألغاز</a><a class="chip" href="/c/racing/">سباقات</a><a class="chip" href="/c/sports/">رياضة</a><a class="chip" href="/c/arcade/">أركيد</a><a class="chip" href="/c/2player/">لاعبين</a><a class="chip on" href="/c/cooking/">طبخ</a><a class="chip" href="/c/online/">أونلاين</a><a class="chip" href="/c/casual/">كاجوال</a></nav>
+  <nav class="chips" id="chips" aria-label="التصنيفات"><a class="chip c-action" href="/c/action/"><span class="ci" aria-hidden="true">🥊</span>أكشن</a><a class="chip c-puzzle" href="/c/puzzle/"><span class="ci" aria-hidden="true">🧩</span>ألغاز</a><a class="chip c-racing" href="/c/racing/"><span class="ci" aria-hidden="true">🏎️</span>سباقات</a><a class="chip c-sports" href="/c/sports/"><span class="ci" aria-hidden="true">⚽</span>رياضة</a><a class="chip c-arcade" href="/c/arcade/"><span class="ci" aria-hidden="true">👾</span>أركيد</a><a class="chip c-2player" href="/c/2player/"><span class="ci" aria-hidden="true">👥</span>لاعبين</a><a class="chip c-cooking on" href="/c/cooking/"><span class="ci" aria-hidden="true">🍳</span>طبخ</a><a class="chip c-online" href="/c/online/"><span class="ci" aria-hidden="true">🌐</span>أونلاين</a><a class="chip c-casual" href="/c/casual/"><span class="ci" aria-hidden="true">🎲</span>كاجوال</a></nav>
 </header>
 <main class="wrap">
 
@@ -41,8 +41,10 @@
   <div class="player" id="player">
     <img class="poster" id="poster" src="https://img.gamemonetize.com/pye3cyuqan6c3iztumkqeapvju73qc3m/512x384.jpg" alt="لعبة Scary Vending Machine — طبخ أونلاين مجانًا" width="512" height="384">
     <span class="scrim"></span>
-    <button class="playbtn" id="playBtn" type="button" data-src="https://html5.gamemonetize.co/pye3cyuqan6c3iztumkqeapvju73qc3m/" data-title="Scary Vending Machine" data-id="scary-vending-machine" data-cat="cooking">▶ العب</button>
     <button class="fs" id="fsBtn" type="button">⛶ شاشة كاملة</button>
+  </div>
+  <div class="playbar">
+    <button class="playbtn" id="playBtn" type="button" data-src="https://html5.gamemonetize.co/pye3cyuqan6c3iztumkqeapvju73qc3m/" data-title="Scary Vending Machine" data-id="scary-vending-machine" data-cat="cooking"><span class="pi">▶</span> العب دلوقتي</button>
   </div>
   <noscript><p class="lead-p"><a href="https://html5.gamemonetize.co/pye3cyuqan6c3iztumkqeapvju73qc3m/" rel="noopener">افتح اللعبة في تاب جديد</a></p></noscript>
   <div class="g-head">
@@ -54,14 +56,13 @@
     <a class="btn btn-ghost" href="https://html5.gamemonetize.co/pye3cyuqan6c3iztumkqeapvju73qc3m/" target="_blank" rel="noopener">افتح في تاب جديد</a>
     <a class="btn btn-ghost" href="/c/cooking/">كل ألعاب طبخ</a>
   </div>
-    <div class="ad" role="complementary" aria-label="مساحة إعلانية">
-    <span class="tag">إعلان</span>
-    <b>مساحة إعلانية</b>
-    <small>الإعلان هيتحط هنا</small>
-  </div>
+    <section class="most" aria-labelledby="most-h">
+    <div class="sec"><h2 class="h1" id="most-h">الأكثر لعبًا اليوم</h2><span>834 لعبة في الموقع</span></div>
+    <div class="row" id="mostRow"><a class="mcard" href="/games/temple-run-2/" data-id="temple-run-2"><div class="mthumb"><img src="https://img.gamemonetize.com/pkyyuilfrqkcdnmrxsg60j22ypk0peje/512x384.jpg" alt="لعبة Temple Run 2 — أكشن أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Temple Run 2</span></div></a><a class="mcard" href="/games/drunken-boxing/" data-id="drunken-boxing"><div class="mthumb"><img src="https://img.gamemonetize.com/u7kh677sengcitk8eaib93z7gsiub9f6/512x384.jpg" alt="لعبة Drunken Boxing — أكشن أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Drunken Boxing</span></div></a><a class="mcard" href="/games/tom-jerry-run/" data-id="tom-jerry-run"><div class="mthumb"><img src="https://img.gamemonetize.com/a6d9kqfsjxbpdktw6p8j11z8bm776t8h/512x384.jpg" alt="لعبة Tom &amp; Jerry Run — أكشن أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Tom &amp; Jerry Run</span></div></a><a class="mcard" href="/games/happy-glass/" data-id="happy-glass"><div class="mthumb"><img src="https://img.gamemonetize.com/dayksem3hjbea9vsbklh6wqi213w9121/512x384.jpg" alt="لعبة Happy Glass — ألغاز أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Happy Glass</span></div></a><a class="mcard" href="/games/love-balls-2d/" data-id="love-balls-2d"><div class="mthumb"><img src="https://img.gamemonetize.com/1l6pgl750zi41o2cktmkmr71dntshaej/512x384.jpg" alt="لعبة Love Balls 2D — ألغاز أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Love Balls 2D</span></div></a><a class="mcard" href="/games/pull-him-out-online/" data-id="pull-him-out-online"><div class="mthumb"><img src="https://img.gamemonetize.com/mhqkw9a80at8pnqcc6jj2uiii5chfai1/512x384.jpg" alt="لعبة Pull Him Out Online — ألغاز أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Pull Him Out Online</span></div></a><a class="mcard" href="/games/subway-surfers-in-berlin/" data-id="subway-surfers-in-berlin"><div class="mthumb"><img src="https://img.gamemonetize.com/ese52z6zggy691j61gpdwtv2me3rjduy/512x384.jpg" alt="لعبة Subway Surfers In Berlin — سباقات أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Subway Surfers In Berlin</span></div></a><a class="mcard" href="/games/ultimate-flying-car/" data-id="ultimate-flying-car"><div class="mthumb"><img src="https://img.gamemonetize.com/yqbipdebtjz8q97zamh7utwjdrs1bh1e/512x384.jpg" alt="لعبة Ultimate Flying Car — سباقات أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="mrank" aria-hidden="true"></span></div><div class="mname"><span dir="ltr">Ultimate Flying Car</span></div></a></div>
+  </section>
 
-  <section>
-    <div class="sec"><h2 class="h1">ألعاب شبه Scary Vending Machine</h2><span></span></div>
+  <section class="related">
+    <div class="sec"><h2 class="h1">ألعاب مشابهة</h2><span>6 لعبة</span></div>
     <div class="grid"><a class="card" href="/games/pizzaiolo/" data-search="pizzaiolo! casual cook cooking طبخ"><div class="thumb"><img src="https://img.gamemonetize.com/pgyfqv0mxumjc6t71kv524bg7ak48cby/512x384.jpg" alt="لعبة Pizzaiolo! — طبخ أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><i>▶</i></span></div><div class="name"><span dir="ltr">Pizzaiolo!</span></div><div class="cat">طبخ</div></a><a class="card" href="/games/sushi-chef/" data-search="sushi chef adventure brain classic طبخ"><div class="thumb"><img src="https://img.gamemonetize.com/p0elhs3sbhslkpqz6xi8hxtcpue7tm3n/512x384.jpg" alt="لعبة Sushi Chef — طبخ أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><i>▶</i></span></div><div class="name"><span dir="ltr">Sushi Chef</span></div><div class="cat">طبخ</div></a><a class="card" href="/games/biryani-cooking-indian-super-chef-food-game/" data-search="biryani cooking indian super chef food game cook cooking food girl girls html طبخ"><div class="thumb"><img src="https://img.gamemonetize.com/ip6rrnx7g3t8cpdrx7zslyllrr1ypfks/512x384.jpg" alt="لعبة Biryani Cooking Indian Super Chef Food Game — طبخ أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><i>▶</i></span></div><div class="name"><span dir="ltr">Biryani Cooking Indian Super Chef Food Game</span></div><div class="cat">طبخ</div></a><a class="card" href="/games/lovely-virtual-cat-at-restaurant/" data-search="lovely virtual cat at restaurant animal cat cooking cute decorate decoration طبخ"><div class="thumb"><img src="https://img.gamemonetize.com/7msqglb1qaawakhj2isz8jgexcbqccgt/512x384.jpg" alt="لعبة Lovely Virtual Cat At Restaurant — طبخ أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><i>▶</i></span></div><div class="name"><span dir="ltr">Lovely Virtual Cat At Restaurant</span></div><div class="cat">طبخ</div></a><a class="card" href="/games/wedding-cake-master-2/" data-search="wedding cake master 2 baby baby hazel cake color cook cooking طبخ"><div class="thumb"><img src="https://img.gamemonetize.com/bpgjcy8x8r9dflmpdnoe9w6cf93iudd1/512x384.jpg" alt="لعبة Wedding Cake Master 2 — طبخ أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><i>▶</i></span></div><div class="name"><span dir="ltr">Wedding Cake Master 2</span></div><div class="cat">طبخ</div></a><a class="card" href="/games/squid-sugar-cooking/" data-search="squid sugar cooking cook cooking food fun girls kids طبخ"><div class="thumb"><img src="https://img.gamemonetize.com/j9gpsi0trf1mt99tr7rs2w5qy3yl7xsn/512x384.jpg" alt="لعبة Squid Sugar Cooking — طبخ أونلاين مجانًا" width="512" height="384" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><i>▶</i></span></div><div class="name"><span dir="ltr">Squid Sugar Cooking</span></div><div class="cat">طبخ</div></a></div>
   </section>
 
@@ -70,6 +71,6 @@
     <span>© 2026</span>
   </footer>
 </main>
-<script src="/app.js?v=4" defer></script>
+<script src="/app.js?v=5" defer></script>
 </body>
 </html>
