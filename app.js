@@ -303,6 +303,18 @@
           host.parentNode.insertBefore(mk("inline", cfg.inline), host);
         }
       }
+      if (cfg.inline2) {
+        var grid = document.querySelector(".grid");
+        if (grid && grid.parentNode) {
+          grid.parentNode.insertBefore(mk("inline", cfg.inline2), grid.nextSibling);
+        }
+      }
+      if (cfg.wide) {
+        var foot = document.querySelector(".foot");
+        if (foot && foot.parentNode) {
+          foot.parentNode.insertBefore(mk("wide", cfg.wide), foot);
+        }
+      }
       if (cfg.game) {
         var pb = document.querySelector(".playbar");
         if (pb && pb.parentNode) {

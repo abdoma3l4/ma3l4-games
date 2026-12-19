@@ -293,3 +293,11 @@ img{max-width:100%}
   .adslot-inline{min-height:0}
 }
 .adslot iframe,.adslot ins,.adslot img{max-width:100%;display:block}
+
+/* ---------- بانر الديسكتوب العريض ---------- */
+.adslot-wide{display:none}
+@media(min-width:700px){
+  .adslot-wide{display:flex;min-height:90px}
+  .adslot-wide:empty{display:none}
+}
+.adslot-wide:has(iframe){min-height:90px}

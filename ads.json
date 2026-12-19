@@ -1,5 +1,7 @@
 {
- "top": "",
+ "top": "<script>\n  atOptions = {\n    'key' : '2ec9d396e2003fc6624133210b173118',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/2ec9d396e2003fc6624133210b173118\"></script>",
  "inline": "<script>\n  atOptions = {\n    'key' : 'b292c3ade1042dc47229d66630d1191b',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/b292c3ade1042dc47229d66630d1191b\"></script>",
+ "inline2": "<script>\n  atOptions = {\n    'key' : 'b292c3ade1042dc47229d66630d1191b',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/b292c3ade1042dc47229d66630d1191b\"></script>",
+ "wide": "<script>\n  atOptions = {\n    'key' : 'dcb990a0e02131e74d6b280c47f8613d',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/dcb990a0e02131e74d6b280c47f8613d\"></script>",
  "game": "<script>\n  atOptions = {\n    'key' : 'b292c3ade1042dc47229d66630d1191b',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bauval.org/22/b292c3ade1042dc47229d66630d1191b\"></script>"
 }
