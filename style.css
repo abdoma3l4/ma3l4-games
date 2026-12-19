@@ -278,3 +278,18 @@ img{max-width:100%}
 
 /* ---------- قسم «ألعاب مشابهة» ---------- */
 .related{margin-top:6px}
+
+/* ---------- خانات الإعلانات (ارتفاع محجوز = مفيش زحزحة) ---------- */
+.adslot{
+  margin:16px 0;border-radius:14px;overflow:hidden;background:#0e1712;
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+}
+.adslot:empty{display:none}
+.adslot-top{min-height:100px}
+.adslot-inline{min-height:250px}
+.adslot-game{min-height:250px}
+@media(min-width:700px){
+  .adslot-top{min-height:90px}
+  .adslot-inline{min-height:250px}
+}
+.adslot iframe,.adslot ins,.adslot img{max-width:100%;display:block}
