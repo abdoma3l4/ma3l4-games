@@ -281,6 +281,12 @@
       n.text = s.text;
       s.parentNode.replaceChild(n, s);
     });
+    var rendered = function (el) {
+      return !!(el.querySelector("iframe, img, ins, canvas, video") || el.offsetHeight > 40);
+    };
+    setTimeout(function () {
+      if (!rendered(d)) d.parentNode && d.parentNode.removeChild(d);
+    }, 4500);
     return d;
   };
   var load = function () {
