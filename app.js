@@ -270,13 +270,15 @@
   // أدستيرا: كل بانر بيقرا متغير عام اسمه atOptions وقت ما سكربت التحميل بتاعه بيشتغل.
   // عشان كده بنشغّلهم واحد ورا التاني: ننفّذ الإعداد، نحمّل السكربت، نستنى يخلص، وبعدها اللي بعده.
   var split = function (code) {
-    var box = document.createElement("div");
-    box.innerHTML = code;
-    var scripts = Array.prototype.slice.call(box.querySelectorAll("script"));
-    var cfg = scripts.filter(function (s) { return !s.src; });
-    var src = scripts.filter(function (s) { return !!s.src; });
-    scripts.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
-    return { rest: box, cfg: cfg, src: src };
+    var cfg = "", srcs = [];
+    var re = /<script([^>]*)>([\s\S]*?)<\/script>/gi, m;
+    while ((m = re.exec(code || ""))) {
+      var attrs = m[1] || "", body = m[2] || "";
+      var sm = /src\s*=\s*["']([^"']+)["']/i.exec(attrs);
+      if (sm) srcs.push({ src: sm[1], cfasync: /data-cfasync\s*=\s*["']?false/i.test(attrs) });
+      else cfg += body + "\n";
+    }
+    return { cfg: cfg, srcs: srcs };
   };
   var runJob = function (job, done) {
     var where = job.pos();
@@ -285,11 +287,11 @@
     var el = document.createElement("div");
     el.className = "adslot adslot-" + job.kind;
     el.setAttribute("data-slot", job.kind);
-    while (parts.rest.firstChild) el.appendChild(parts.rest.firstChild);
     where.p.insertBefore(el, where.b || null);
-    // نحجز مساحة البانر من الأول (مفيش قفزة في الصفحة)، ولو مفيش إعلان نلغي الحجز
+    // نحجز مساحة البانر من الأول (مفيش قفزة في الصفحة)
     var h = 0;
-    parts.cfg.forEach(function (s) { var m = /['"]height['"]\s*:\s*(\d+)/.exec(s.text || ""); if (m) h = parseInt(m[1], 10) || 0; });
+    var hm = /['"]height['"]\s*:\s*(\d+)/.exec(parts.cfg);
+    if (hm) h = parseInt(hm[1], 10) || 0;
     if (h) el.style.minHeight = h + "px";
     if (job.kind === "inline") el.style.margin = "26px 0";
     // نفضل نراقب الخانة: أي إعلان يظهر في أي وقت تفضل ظاهرة، والخانة الفاضية تتقفل بعد شوية
@@ -312,6 +314,23 @@
       settledAt = Date.now();
       setTimeout(done, 250);
     };
+    // ١) إعداد atOptions بتاع البانر ده، قبل تحميل سكربته بالظبط
+    if (parts.cfg) {
+      var c = document.createElement("script");
+      c.text = parts.cfg;
+      el.appendChild(c);
+    }
+    // ٢) سكربت التحميل، واللي بعده يستنى لحد ما ده يخلص
+    if (!parts.srcs.length) { finish(); return; }
+    var pending = parts.srcs.length;
+    parts.srcs.forEach(function (s) {
+      var n = document.createElement("script");
+      if (s.cfasync) n.setAttribute("data-cfasync", "false");
+      n.src = s.src;
+      n.async = false;
+      n.onload = n.onerror = function () { pending--; if (pending <= 0) finish(); };
+      el.appendChild(n);
+    });
     setTimeout(finish, 20000);
   };
   var load = function () {
