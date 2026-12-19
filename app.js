@@ -144,10 +144,14 @@
   /* ---------- تشغيل اللعبة في صفحة اللعبة ---------- */
   var playBtn = $("#playBtn");
   if (playBtn) {
+    var counted = false;
     playBtn.addEventListener("click", function () {
-      remember(playBtn.getAttribute("data-id"), playBtn.getAttribute("data-cat"));
       var player = $("#player");
       if (!player || player.querySelector("iframe")) return;
+      if (!counted) {
+        counted = true;
+        remember(playBtn.getAttribute("data-id"), playBtn.getAttribute("data-cat"));
+      }
       var frame = document.createElement("iframe");
       frame.src = playBtn.getAttribute("data-src");
       frame.title = playBtn.getAttribute("data-title") || "";
