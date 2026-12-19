@@ -189,3 +189,92 @@ img{max-width:100%}
 .more{min-width:170px;font-size:14px;padding:12px 18px}
 .more[hidden]{display:none}
 .more:disabled{opacity:.6}
+
+/* ================= V5 — دزاين جديد (موبايل-فرست) ================= */
+
+/* ---------- شريط التصنيفات: أزرار ملونة بأيقونات ---------- */
+.chips{gap:9px;padding:11px 14px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13.5px;font-weight:900;color:var(--ink);
+  background:#111c16;border:1px solid var(--line);
+  border-radius:14px;padding:9px 13px;min-height:42px;
+  scroll-snap-align:start;
+  transition:transform .14s ease,background .15s,border-color .15s,box-shadow .15s;
+}
+.chip .ci{font-size:15px;line-height:1}
+.chip:active{transform:scale(.96)}
+.chip.on{
+  background:linear-gradient(160deg,#3cf07c,#0fa84c);color:#06210f;border-color:transparent;
+  box-shadow:0 6px 16px rgba(46,230,107,.26);
+}
+.c-action{background:rgba(255,92,92,.12);border-color:rgba(255,92,92,.34)}
+.c-puzzle{background:rgba(96,140,255,.13);border-color:rgba(96,140,255,.34)}
+.c-racing{background:rgba(255,180,60,.13);border-color:rgba(255,180,60,.34)}
+.c-sports{background:rgba(70,210,255,.12);border-color:rgba(70,210,255,.32)}
+.c-arcade{background:rgba(190,120,255,.13);border-color:rgba(190,120,255,.34)}
+.c-2player{background:rgba(255,120,200,.12);border-color:rgba(255,120,200,.32)}
+.c-cooking{background:rgba(255,140,90,.13);border-color:rgba(255,140,90,.34)}
+.c-online{background:rgba(90,230,200,.12);border-color:rgba(90,230,200,.32)}
+.c-casual{background:rgba(160,220,110,.13);border-color:rgba(160,220,110,.34)}
+
+/* ---------- كروت الألعاب: تكبير + توهج + اسم أوضح ---------- */
+.card{transition:transform .16s ease}
+.card .thumb{transition:box-shadow .2s ease,border-color .2s ease}
+.card .name{font-size:14.5px;font-weight:900;color:#fff;margin-top:8px;line-height:1.35}
+.card .cat{font-size:11.5px;font-weight:700;margin-top:2px}
+@media(hover:hover){
+  .card:hover{transform:translateY(-2px)}
+  .card:hover .thumb{border-color:rgba(46,230,107,.42);box-shadow:0 12px 26px rgba(46,230,107,.2)}
+  .card:hover img{transform:scale(1.07)}
+  .card:hover .name{color:var(--green)}
+}
+
+/* ---------- زرار «العب» الكبير تحت إطار الصورة ---------- */
+.playbar{display:flex;justify-content:center;margin:11px 0 0}
+.playbar .playbtn{
+  width:100%;max-width:470px;height:58px;border:0;border-radius:16px;
+  background:linear-gradient(160deg,#3cf07c,#0fa84c);color:#04210f;
+  font:inherit;font-size:19px;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 12px 26px rgba(46,230,107,.26);
+  transition:transform .12s ease,box-shadow .15s ease;
+}
+.playbar .playbtn .pi{font-size:15px}
+.playbar .playbtn:active{transform:scale(.985)}
+.playbar .playbtn:hover{box-shadow:0 14px 30px rgba(46,230,107,.36)}
+@media(min-width:700px){
+  .playbar .playbtn{height:62px;font-size:20px}
+}
+.player .poster{cursor:pointer}
+.player .fs{display:none}
+
+/* ---------- «الأكثر لعبًا اليوم» ---------- */
+.most{margin:22px 0 6px}
+.most .sec{margin:0 0 8px}
+.row{
+  display:flex;gap:11px;overflow-x:auto;padding:2px 0 6px;
+  scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.row::-webkit-scrollbar{display:none}
+.mcard{flex:0 0 134px;scroll-snap-align:start;min-width:0}
+@media(min-width:520px){.mcard{flex:0 0 152px}}
+.mthumb{position:relative;aspect-ratio:4/3;border-radius:13px;overflow:hidden;background:#16211a;border:1px solid var(--line);transition:box-shadow .18s,border-color .18s}
+.mthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mrank{
+  position:absolute;top:6px;right:6px;min-width:23px;height:23px;padding:0 6px;border-radius:8px;
+  background:rgba(6,33,15,.84);color:#3cf07c;font-size:12px;font-weight:900;display:grid;place-items:center;
+}
+.mname{font-size:12.5px;font-weight:800;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+@media(hover:hover){.mcard:hover .mthumb{border-color:rgba(46,230,107,.4);box-shadow:0 10px 22px rgba(46,230,107,.18)}}
+
+/* ---------- عناوين أوضح ---------- */
+.h1{font-size:23px}
+.sec h1.h1{font-size:22px}
+.g-head h1{font-size:23px}
+.g-desc{font-size:14px}
+.lead-p{font-size:14.5px}
+.lead-p bdi{unicode-bidi:isolate}
+
+/* ---------- قسم «ألعاب مشابهة» ---------- */
+.related{margin-top:6px}

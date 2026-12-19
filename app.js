@@ -29,6 +29,8 @@
       s.cats = s.cats || {};
       s.cats[cat] = (Number(s.cats[cat]) || 0) + 1;
     }
+    s.plays = s.plays || {};
+    s.plays[id] = (Number(s.plays[id]) || 0) + 1;
     store.set(s);
   };
 
@@ -196,6 +198,25 @@
     syncMore();
   }
 
+  /* ---------- «الأكثر لعبًا اليوم»: ترتيب حسب اللي اتلعب على الجهاز ده ---------- */
+  (function () {
+    var row = $("#mostRow");
+    if (!row) return;
+    var plays = store.get().plays || {};
+    var cards = $$(".mcard", row);
+    cards.sort(function (a, b) {
+      var pa = Number(plays[a.getAttribute("data-id")]) || 0;
+      var pb = Number(plays[b.getAttribute("data-id")]) || 0;
+      if (pa !== pb) return pb - pa;
+      return 0;
+    });
+    cards.forEach(function (c, i) {
+      var r = $(".mrank", c);
+      if (r) r.textContent = String(i + 1);
+      row.appendChild(c);
+    });
+  })();
+
   /* ---------- تشغيل اللعبة في صفحة اللعبة ---------- */
   var playBtn = $("#playBtn");
   if (playBtn) {
@@ -221,6 +242,11 @@
       if (scrim) scrim.style.display = "none";
       if (fs) fs.style.display = "block";
     });
+  }
+
+  var posterEl = $("#poster");
+  if (posterEl && playBtn) {
+    posterEl.addEventListener("click", function () { playBtn.click(); });
   }
 
   var fsBtn = $("#fsBtn");
