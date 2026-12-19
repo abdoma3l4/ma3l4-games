@@ -264,3 +264,50 @@
     });
   });
 })();
+
+/* ---------- خانات الإعلانات: بتتحمّل من /ads.json عشان تتغير من غير إعادة بناء ---------- */
+(function () {
+  "use strict";
+  var mk = function (kind, code) {
+    var d = document.createElement("div");
+    d.className = "adslot adslot-" + kind;
+    d.setAttribute("data-slot", kind);
+    d.innerHTML = code;
+    Array.prototype.slice.call(d.querySelectorAll("script")).forEach(function (s) {
+      var n = document.createElement("script");
+      for (var i = 0; i < s.attributes.length; i++) {
+        n.setAttribute(s.attributes[i].name, s.attributes[i].value);
+      }
+      n.text = s.text;
+      s.parentNode.replaceChild(n, s);
+    });
+    return d;
+  };
+  var load = function () {
+    fetch("/ads.json", { cache: "no-store" }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (cfg) {
+      if (!cfg) return;
+      var wrap = document.querySelector("main.wrap");
+      if (!wrap) return;
+      if (cfg.top) wrap.insertBefore(mk("top", cfg.top), wrap.firstChild);
+      if (cfg.inline) {
+        var host = document.querySelector(".most") || document.querySelector(".grid");
+        if (host && host.parentNode) {
+          host.parentNode.insertBefore(mk("inline", cfg.inline), host);
+        }
+      }
+      if (cfg.game) {
+        var pb = document.querySelector(".playbar");
+        if (pb && pb.parentNode) {
+          pb.parentNode.insertBefore(mk("game", cfg.game), pb.nextSibling);
+        }
+      }
+    }).catch(function () {});
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", load);
+  } else {
+    load();
+  }
+})();
