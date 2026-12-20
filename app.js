@@ -297,58 +297,12 @@
       });
       player.appendChild(frame);
       playBtn.style.display = "none";
-      var gbar = $("#gamebar");
-      if (gbar) gbar.hidden = false;
       var poster = $("#poster"), scrim = player.querySelector(".scrim"), fs = $("#fsBtn");
       if (poster) poster.style.display = "none";
       if (scrim) scrim.style.display = "none";
       if (fs) fs.style.display = "block";
     });
   }
-
-  /* تحرير الماوس / إغلاق اللعبة */
-  (function () {
-    var player = $("#player");
-    var free = $("#freeMouse"), stop = $("#exitGame"), gbar = $("#gamebar");
-    if (!player) return;
-    var toast = null;
-    var say = function (msg) {
-      if (!toast) {
-        toast = document.createElement("div");
-        toast.className = "gtoast";
-        player.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.hidden = false;
-      clearTimeout(toast._t);
-      toast._t = setTimeout(function () { toast.hidden = true; }, 4200);
-    };
-    if (free) free.addEventListener("click", function () {
-      var f = player.querySelector("iframe");
-      if (!f) return;
-      var done = false;
-      try {
-        if (f.contentDocument && f.contentDocument.exitPointerLock) { f.contentDocument.exitPointerLock(); done = true; }
-      } catch (err) { done = false; }
-      try { f.blur(); } catch (err) {}
-      try { window.focus(); document.body.focus(); } catch (err) {}
-      if (done) say(LANG_EN ? "Mouse released." : "الماوس اتحرر.");
-      else say(LANG_EN ? "Press Esc, or click inside the game again to continue." : "دوس Esc، أو دوس جوه اللعبة عشان تكمل.");
-    });
-    if (stop) stop.addEventListener("click", function () {
-      var f = player.querySelector("iframe");
-      if (f && f.parentNode) f.parentNode.removeChild(f);
-      var l = player.querySelector(".loading");
-      if (l && l.parentNode) l.parentNode.removeChild(l);
-      if (gbar) gbar.hidden = true;
-      var pb = $("#playBtn"), po = $("#poster"), sc = player.querySelector(".scrim"), fsb = $("#fsBtn");
-      if (pb) pb.style.display = "";
-      if (po) po.style.display = "";
-      if (sc) sc.style.display = "";
-      if (fsb) fsb.style.display = "none";
-      if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (err) {} }
-    });
-  })();
 
   var posterEl = $("#poster");
   if (posterEl && playBtn) {
