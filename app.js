@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var LANG_EN = ((document.documentElement.getAttribute("lang") || "ar").slice(0, 2) === "en");
-  var LANG_BASE = LANG_EN ? "/en" : "";
+  var LANG_BASE = LANG_EN ? "/en" : "/ar";
   var LANG_TXT = LANG_EN ? { count: " games", resume: "▶ Resume" } : { count: " لعبة", resume: "▶ كمّل" };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
