@@ -239,7 +239,7 @@
       var frame = document.createElement("iframe");
       frame.src = playBtn.getAttribute("data-src");
       frame.title = playBtn.getAttribute("data-title") || "";
-      frame.setAttribute("allow", "autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write; encrypted-media");
+      frame.setAttribute("allow", "gamepad *; fullscreen *; autoplay *; clipboard-write *; encrypted-media *; accelerometer *; gyroscope *; magnetometer *; picture-in-picture *");
       frame.setAttribute("allowfullscreen", "");
       frame.setAttribute("scrolling", "no");
       frame.setAttribute("frameborder", "0");
