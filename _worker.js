@@ -79,7 +79,9 @@ export default {
       }
     }
 
-    const res = await env.ASSETS.fetch(request);
+    // /ar و /ar/ بيخدموا الرئيسية العربية
+    const AR_HOME = (p === "/ar" || p === "/ar/");
+    const res = await env.ASSETS.fetch(AR_HOME ? new Request(new URL("/index.html", url.origin), request) : request);
 
     // 404 إنجليزي لمسارات /en
     if (res.status === 404 && p.indexOf("/en") === 0) {
