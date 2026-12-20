@@ -370,6 +370,12 @@
         var grid = document.querySelector(".grid");
         return grid ? { p: grid.parentNode, b: grid.nextSibling } : null;
       } });
+      if (cfg.mobile2 && window.innerWidth < 700) jobs.push({ kind: "inline", code: cfg.mobile2, pos: function () {
+        var pr = document.querySelector(".promo");
+        if (pr) return { p: pr.parentNode, b: pr };
+        var tp = document.querySelector(".tp");
+        return tp ? { p: tp.parentNode, b: tp.nextSibling } : null;
+      } });
       if (cfg.native2 && window.innerWidth >= 700) jobs.push({ kind: "native", code: cfg.native2, pos: function () {
         var pr = document.querySelector(".promo");
         if (pr) return { p: pr.parentNode, b: pr };
