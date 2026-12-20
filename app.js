@@ -1,6 +1,9 @@
 /* ألعاب معلش — الصفحات متولّدة ثابتة، والجافاسكريبت بس بيحسّن التجربة */
 (function () {
   "use strict";
+  var LANG_EN = ((document.documentElement.getAttribute("lang") || "ar").slice(0, 2) === "en");
+  var LANG_BASE = LANG_EN ? "/en" : "";
+  var LANG_TXT = LANG_EN ? { count: " games", resume: "▶ Resume" } : { count: " لعبة", resume: "▶ كمّل" };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -49,9 +52,9 @@
   var indexPromise = null, IDX = null;
   var loadIndex = function () {
     if (!indexPromise) {
-      indexPromise = fetch("/games-index.json").then(function (r) { return r.json(); }).then(function (d) {
+      indexPromise = fetch(LANG_BASE + "/games-index.json").then(function (r) { return r.json(); }).then(function (d) {
         var cats = {};
-        (d.c || []).forEach(function (c) { cats[c.id] = c.ar; });
+        (d.c || []).forEach(function (c) { cats[c.id] = LANG_EN ? (c.en || c.ar) : c.ar; });
         IDX = { cats: cats, games: (d.g || []).map(function (a) {
           return { id: a[0], title: a[1], cat: a[2], thumb: a[3] };
         }) };
@@ -63,7 +66,7 @@
 
   var cardHTML = function (g, cats) {
     var hay = (g.title + " " + (cats[g.cat] || "")).toLowerCase();
-    return '<a class="card" href="/games/' + esc(g.id) + '/" data-search="' + esc(hay) + '">' +
+    return '<a class="card" href="' + LANG_BASE + '/games/' + esc(g.id) + '/" data-search="' + esc(hay) + '">' +
       '<div class="thumb"><img src="' + esc(g.thumb) + '" alt="' + esc(g.title) +
       '" width="512" height="384" loading="lazy" decoding="async">' +
       '<span class="play" aria-hidden="true"><i>▶</i></span></div>' +
@@ -75,7 +78,7 @@
   var chipsNav = $(".chips");
   var fav = favouriteCat();
   if (chipsNav && fav) {
-    var favChip = chipsNav.querySelector('a[href="/c/' + fav + '/"]');
+    var favChip = chipsNav.querySelector('a[href="' + LANG_BASE + '/c/' + fav + '/"]');
     if (favChip && chipsNav.firstElementChild !== favChip) {
       chipsNav.insertBefore(favChip, chipsNav.firstElementChild);
     }
@@ -104,7 +107,7 @@
       });
     };
     var renderedCount = function () { return Object.keys(rendered).length; };
-    var setCount = function (n) { if (countEl) countEl.textContent = n + " لعبة"; };
+    var setCount = function (n) { if (countEl) countEl.textContent = n + LANG_TXT.count; };
 
     markRendered();
 
@@ -185,12 +188,12 @@
         }
         if (!game) return;
         resumeRow.innerHTML =
-          '<a class="resume-card" href="/games/' + esc(game.id) + '/">' +
+          '<a class="resume-card" href="' + LANG_BASE + '/games/' + esc(game.id) + '/">' +
           '<div class="resume-thumb"><img src="' + esc(game.thumb) + '" alt="' + esc(game.title) +
           '" width="512" height="384" loading="lazy" decoding="async"></div>' +
           '<div class="resume-txt"><b dir="ltr">' + esc(game.title) + '</b><small>' +
           esc(idx.cats[game.cat] || "") + '</small></div>' +
-          '<span class="resume-go">▶ كمّل</span></a>';
+          '<span class="resume-go">' + LANG_TXT.resume + '</span></a>';
         resumeSec.hidden = searching;
       });
     }

@@ -1,3 +1,8 @@
 # روابط نضيفة لصفحات الألعاب والتصنيفات
 /games/:slug/  /game-:slug  200
 /c/:cat/      /cat-:cat     200
+# English version (flat files)
+/en/games/:slug/      /en-game-:slug        200
+/en/c/:cat/           /en-cat-:cat          200
+/en/games-index.json  /en-games-index.json  200
+/en/                  /en-index             200
