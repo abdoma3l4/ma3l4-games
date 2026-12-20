@@ -11,3 +11,5 @@
 # old Arabic URLs -> permanent redirect to /ar
 /games/:slug/         /ar/games/:slug/      301
 /c/:cat/              /ar/c/:cat/           301
+/ar/play/ludo/        /play-ludo-ar        200
+/en/play/ludo/        /en-play-ludo        200

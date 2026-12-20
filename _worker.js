@@ -10,6 +10,8 @@ function cookieLang(request) {
 // بيرجّع مسار الصفحة في النسختين (عربي وإنجليزي)
 function langPair(p) {
   let m;
+  if (p === "/ar/play/ludo/" || p === "/ar/play/ludo") return { ar: "/ar/play/ludo/", en: "/en/play/ludo/" };
+  if (p === "/en/play/ludo/" || p === "/en/play/ludo") return { ar: "/ar/play/ludo/", en: "/en/play/ludo/" };
   if (p === "/" || p === "/index.html" || p === "/ar" || p === "/ar/" || p === "/ar/index.html" ||
       p === "/en" || p === "/en/" || p === "/en/index.html")
     return { ar: "/ar/", en: "/en/" };
