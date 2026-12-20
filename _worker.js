@@ -124,8 +124,10 @@ export default {
     if (!isEn) {
       body = body.split("https://ma3l4.online/games/").join("https://ma3l4.online/ar/games/");
       body = body.split("https://ma3l4.online/c/").join("https://ma3l4.online/ar/c/");
-      if (p === "/ar" || p === "/ar/" || p === "/" || p === "/index.html")
+      if (p === "/ar" || p === "/ar/" || p === "/" || p === "/index.html") {
         body = body.split('href="https://ma3l4.online/"').join('href="https://ma3l4.online/ar/"');
+        body = body.split('content="https://ma3l4.online/"').join('content="https://ma3l4.online/ar/"');
+      }
       body = body.split('href="/games/').join('href="/ar/games/');
       body = body.split('href="/c/').join('href="/ar/c/');
       body = body.split('href="/"').join('href="/ar/"');
