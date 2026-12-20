@@ -232,6 +232,10 @@
         counted = true;
         remember(playBtn.getAttribute("data-id"), playBtn.getAttribute("data-cat"));
       }
+      var load = document.createElement("div");
+      load.className = "loading";
+      load.innerHTML = '<span class="spin"></span><span>' + esc(playBtn.getAttribute("data-title") || "") + '</span>';
+      player.appendChild(load);
       var frame = document.createElement("iframe");
       frame.src = playBtn.getAttribute("data-src");
       frame.title = playBtn.getAttribute("data-title") || "";
@@ -239,6 +243,10 @@
       frame.setAttribute("allowfullscreen", "");
       frame.setAttribute("scrolling", "no");
       frame.setAttribute("frameborder", "0");
+      frame.addEventListener("load", function () {
+        var l = player.querySelector(".loading");
+        if (l) l.parentNode.removeChild(l);
+      });
       player.appendChild(frame);
       playBtn.style.display = "none";
       var poster = $("#poster"), scrim = player.querySelector(".scrim"), fs = $("#fsBtn");

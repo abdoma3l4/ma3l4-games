@@ -317,3 +317,11 @@ img{max-width:100%}
   backdrop-filter:blur(4px);
 }
 .card:hover .badge{border-color:rgba(60,240,124,.8)}
+
+/* سطر معلومات تحت زر اللعب + شاشة تحميل باسم اللعبة */
+.playmeta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center;margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--dim)}
+.playmeta a{color:var(--green);text-decoration:none;font-weight:800}
+.playmeta a:hover{text-decoration:underline}
+.player .loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0a0f0c;color:#eaf5ee;font-weight:800;font-size:14px;z-index:3;text-align:center;padding:16px}
+.player .loading .spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(60,240,124,.22);border-top-color:#3cf07c;animation:mlspin .8s linear infinite}
+@keyframes mlspin{to{transform:rotate(360deg)}}
