@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ma3l4.online/sitemap-ar.xml
+Sitemap: https://ma3l4.online/sitemap-en.xml
+Sitemap: https://ma3l4.online/sitemap.xml
+Sitemap: https://ma3l4.online/sitemap-images-1.xml
+Sitemap: https://ma3l4.online/sitemap-images-2.xml
+Sitemap: https://ma3l4.online/sitemap-images-3.xml
