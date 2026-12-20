@@ -56,7 +56,7 @@
         var cats = {};
         (d.c || []).forEach(function (c) { cats[c.id] = LANG_EN ? (c.en || c.ar) : c.ar; });
         IDX = { cats: cats, games: (d.g || []).map(function (a) {
-          return { id: a[0], title: a[1], cat: a[2], thumb: a[3] };
+          return { id: a[0], title: a[1], cat: a[2], thumb: a[3], b: a[4] || "" };
         }) };
         return IDX;
       }).catch(function () { return null; });
@@ -69,7 +69,8 @@
     return '<a class="card" href="' + LANG_BASE + '/games/' + esc(g.id) + '/" data-search="' + esc(hay) + '">' +
       '<div class="thumb"><img src="' + esc(g.thumb) + '" alt="' + esc(g.title) +
       '" width="512" height="384" loading="lazy" decoding="async">' +
-      '<span class="play" aria-hidden="true"><i>▶</i></span></div>' +
+      '<span class="play" aria-hidden="true"><i>▶</i></span>' +
+      (g.b ? '<span class="badge">' + esc(g.b) + '</span>' : '') + '</div>' +
       '<div class="name"><span dir="ltr">' + esc(g.title) + '</span></div>' +
       '<div class="cat">' + esc(cats[g.cat] || "") + '</div></a>';
   };

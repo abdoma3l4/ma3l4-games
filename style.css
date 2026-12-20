@@ -307,3 +307,13 @@ img{max-width:100%}
 .adslot-native:empty{display:none}
 .adslot-native > div{width:100%}
 .adslot-social{display:none}
+
+/* شارة صغيرة على كارت اللعبة (جديد / 2P / أونلاين) */
+.card .badge{
+  position:absolute;top:8px;inset-inline-start:8px;z-index:2;
+  font-size:10.5px;font-weight:900;letter-spacing:.2px;
+  padding:3px 8px;border-radius:999px;
+  background:rgba(10,15,12,.82);color:#3cf07c;border:1px solid rgba(60,240,124,.45);
+  backdrop-filter:blur(4px);
+}
+.card:hover .badge{border-color:rgba(60,240,124,.8)}
