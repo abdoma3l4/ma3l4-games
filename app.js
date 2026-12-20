@@ -196,7 +196,7 @@
         if (catBox) {
           var counts = {};
           all.forEach(function (g) { counts[g.cat] = (counts[g.cat] || 0) + 1; });
-          var catsIn = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x]; }).slice(0, 6);
+          var catsIn = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x]; });
           if (catsIn.length > 1) {
             catBox.innerHTML = catsIn.map(function (c) {
               var on = c === searchCat ? " on" : "";
