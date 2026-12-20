@@ -206,10 +206,11 @@
             catBox.hidden = false;
           } else { catBox.hidden = true; catBox.innerHTML = ""; }
         }
-        var hits = (searchCat ? all.filter(function (g) { return g.cat === searchCat; }) : all).slice(0, 60);
+        var filtered = searchCat ? all.filter(function (g) { return g.cat === searchCat; }) : all;
+        var hits = filtered.slice(0, 60);
         grid.innerHTML = hits.map(function (g) { return cardHTML(g, idx.cats); }).join("");
-        setCount(hits.length);
-        if (emptyEl) emptyEl.hidden = hits.length !== 0;
+        setCount(filtered.length);
+        if (emptyEl) emptyEl.hidden = filtered.length !== 0;
         if (resumeSec) resumeSec.hidden = true;
         if (moreBtn) moreBtn.hidden = true;
       });
