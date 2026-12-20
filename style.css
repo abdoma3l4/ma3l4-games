@@ -336,3 +336,13 @@ img{max-width:100%}
 .pchip span{opacity:.6;font-weight:700}
 .searchcats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .searchcats[hidden]{display:none}
+
+/* شريط تحرير الماوس / إغلاق اللعبة */
+.gamebar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}
+.gamebar[hidden]{display:none}
+.gbtn{font:inherit;font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px;background:#16241b;color:#d8efe1;border:1px solid var(--line);cursor:pointer}
+.gbtn:hover{border-color:rgba(60,240,124,.5);color:#fff}
+.gbtn-stop{background:#2a1518;color:#ffb4b4;border-color:#4a2226}
+.gbtn-stop:hover{border-color:#a33;color:#fff}
+.player .gtoast{position:absolute;inset-inline:12px;bottom:12px;z-index:4;background:rgba(10,15,12,.92);color:#eaf5ee;border:1px solid rgba(60,240,124,.35);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;text-align:center}
+.player .gtoast[hidden]{display:none}

@@ -24,7 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin>
 <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/style.css?v=10">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Amongus.io Online", "description": "Amongus.io is a Pvp survival game. You can collect and grow your team by collecting snacks or attacking weaker teams on the map. Do your best to survive.", "inLanguage": "en", "url": "https://ma3l4.online/en/games/amongus-io-online/", "image": {"@type": "ImageObject", "url": "https://img.gamemonetize.com/qms5qw7sps4392vz0htzif5fkqnbnkve/512x384.jpg", "width": 512, "height": 384, "caption": "Amongus.io Online - free Arcade game online", "name": "Amongus.io Online - free Arcade game online"}, "genre": "Arcade", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ma3l4.online/en/"}, {"@type": "ListItem", "position": 2, "name": "Arcade games", "item": "https://ma3l4.online/en/c/arcade/"}, {"@type": "ListItem", "position": 3, "name": "Amongus.io Online", "item": "https://ma3l4.online/en/games/amongus-io-online/"}]}]</script>
 </head>
 <body>
@@ -53,8 +53,13 @@
   <div class="playbar">
     <button class="playbtn" id="playBtn" type="button" data-src="https://html5.gamemonetize.co/qms5qw7sps4392vz0htzif5fkqnbnkve/" data-title="Amongus.io Online" data-id="amongus-io-online" data-cat="arcade"><span class="pi">▶</span> Play now</button>
   </div>
+  <div class="gamebar" id="gamebar" hidden>
+    <button class="gbtn" id="freeMouse" type="button">🖱️ Release mouse</button>
+    <button class="gbtn gbtn-stop" id="exitGame" type="button">✕ Close game</button>
+  </div>
   <p class="playmeta">
     <span>🎮 Controls: touch on mobile, keyboard on desktop</span>
+    <span>Esc leaves fullscreen and frees the mouse</span>
     <span>⛶ Fullscreen button above</span>
     <a href="{url_game(related[0]) if related else url_cat(g["cat"])}">Next game →</a>
   </p>
@@ -84,6 +89,6 @@
     <span>© 2026</span>
   </footer>
 </main>
-<script src="/app.js?v=9" defer></script>
+<script src="/app.js?v=10" defer></script>
 </body>
 </html>

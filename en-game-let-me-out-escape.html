@@ -24,7 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin>
 <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/style.css?v=10">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Let Me Out Escape", "description": "Someone's car is in the way! In a hurry! Can you help me move my car out of the parking lot? For levels, some are simple moves, while others require you to use your brain and study the steps. The wrong steps may start all over again! Classic puzzle games. How many levels can you pass?", "inLanguage": "en", "url": "https://ma3l4.online/en/games/let-me-out-escape/", "image": {"@type": "ImageObject", "url": "https://img.gamemonetize.com/gc18mvpp7rq2a0rgn2mx4sp0pcx41rvi/512x384.jpg", "width": 512, "height": 384, "caption": "Let Me Out Escape - free Puzzle game online", "name": "Let Me Out Escape - free Puzzle game online"}, "genre": "Puzzle", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ma3l4.online/en/"}, {"@type": "ListItem", "position": 2, "name": "Puzzle games", "item": "https://ma3l4.online/en/c/puzzle/"}, {"@type": "ListItem", "position": 3, "name": "Let Me Out Escape", "item": "https://ma3l4.online/en/games/let-me-out-escape/"}]}]</script>
 </head>
 <body>
@@ -53,8 +53,13 @@
   <div class="playbar">
     <button class="playbtn" id="playBtn" type="button" data-src="https://html5.gamemonetize.co/gc18mvpp7rq2a0rgn2mx4sp0pcx41rvi/" data-title="Let Me Out Escape" data-id="let-me-out-escape" data-cat="puzzle"><span class="pi">▶</span> Play now</button>
   </div>
+  <div class="gamebar" id="gamebar" hidden>
+    <button class="gbtn" id="freeMouse" type="button">🖱️ Release mouse</button>
+    <button class="gbtn gbtn-stop" id="exitGame" type="button">✕ Close game</button>
+  </div>
   <p class="playmeta">
     <span>🎮 Controls: touch on mobile, keyboard on desktop</span>
+    <span>Esc leaves fullscreen and frees the mouse</span>
     <span>⛶ Fullscreen button above</span>
     <a href="{url_game(related[0]) if related else url_cat(g["cat"])}">Next game →</a>
   </p>
@@ -84,6 +89,6 @@
     <span>© 2026</span>
   </footer>
 </main>
-<script src="/app.js?v=9" defer></script>
+<script src="/app.js?v=10" defer></script>
 </body>
 </html>

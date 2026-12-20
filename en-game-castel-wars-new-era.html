@@ -24,7 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://img.gamemonetize.com" crossorigin>
 <link rel="preconnect" href="https://html5.gamemonetize.co" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/style.css?v=10">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Castel Wars: New Era", "description": "Castel Wars is here with episode 3! More modern weapons, different maps and the new mode Mayhem are also now playable. With the new episode, you can try out industrial revolution weapons and equipment. Try new weapons now and create new tactics with them. Fight in harsh conditions and try to survive in Mayhem mode. Zombie Mode now also has a new design and now zombies come from one direction. Challenge 1 player or 2 player and beat your records!", "inLanguage": "en", "url": "https://ma3l4.online/en/games/castel-wars-new-era/", "image": {"@type": "ImageObject", "url": "https://img.gamemonetize.com/fd6u70sric2hxdolciqxs9joseoqbr5h/512x384.jpg", "width": 512, "height": 384, "caption": "Castel Wars: New Era - free Action game online", "name": "Castel Wars: New Era - free Action game online"}, "genre": "Action", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ma3l4.online/en/"}, {"@type": "ListItem", "position": 2, "name": "Action games", "item": "https://ma3l4.online/en/c/action/"}, {"@type": "ListItem", "position": 3, "name": "Castel Wars: New Era", "item": "https://ma3l4.online/en/games/castel-wars-new-era/"}]}]</script>
 </head>
 <body>
@@ -53,8 +53,13 @@
   <div class="playbar">
     <button class="playbtn" id="playBtn" type="button" data-src="https://html5.gamemonetize.co/fd6u70sric2hxdolciqxs9joseoqbr5h/" data-title="Castel Wars: New Era" data-id="castel-wars-new-era" data-cat="action"><span class="pi">▶</span> Play now</button>
   </div>
+  <div class="gamebar" id="gamebar" hidden>
+    <button class="gbtn" id="freeMouse" type="button">🖱️ Release mouse</button>
+    <button class="gbtn gbtn-stop" id="exitGame" type="button">✕ Close game</button>
+  </div>
   <p class="playmeta">
     <span>🎮 Controls: touch on mobile, keyboard on desktop</span>
+    <span>Esc leaves fullscreen and frees the mouse</span>
     <span>⛶ Fullscreen button above</span>
     <a href="{url_game(related[0]) if related else url_cat(g["cat"])}">Next game →</a>
   </p>
@@ -84,6 +89,6 @@
     <span>© 2026</span>
   </footer>
 </main>
-<script src="/app.js?v=9" defer></script>
+<script src="/app.js?v=10" defer></script>
 </body>
 </html>
