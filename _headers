@@ -1,8 +1,14 @@
 /app.js
   Cache-Control: public, max-age=0, must-revalidate
-
 /style.css
   Cache-Control: public, max-age=0, must-revalidate
-
-/ads.json
-  Cache-Control: no-store
+/games-index.json
+  Cache-Control: public, max-age=0, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+/sitemap-images.xml
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
