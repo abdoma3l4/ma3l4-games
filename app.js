@@ -97,6 +97,16 @@
     var resumeSec = $("#resume");
     var resumeRow = $("#resumeRow");
     var input = $("#q");
+    var searchCat = "";
+    var popBox = document.createElement("div");
+    popBox.className = "popsearch";
+    popBox.hidden = true;
+    var formEl = $("#searchForm");
+    if (formEl && formEl.parentNode) formEl.parentNode.insertBefore(popBox, formEl.nextSibling);
+    var catBox = document.createElement("div");
+    catBox.className = "searchcats";
+    catBox.hidden = true;
+    if (grid && grid.parentNode) grid.parentNode.insertBefore(catBox, grid);
     var staticHTML = grid.innerHTML;
     var rendered = {};
     var searching = false;
@@ -138,23 +148,65 @@
     /* البحث: بيشتغل على كل الألعاب من الفهرس، مش على اللي ظاهر بس */
     var restoreStatic = function () {
       searching = false;
+      searchCat = "";
       grid.innerHTML = staticHTML;
       rendered = {};
       markRendered();
       setCount(total);
       if (emptyEl) emptyEl.hidden = true;
       if (resumeSec) resumeSec.hidden = false;
+      if (catBox) { catBox.hidden = true; catBox.innerHTML = ""; }
       syncMore();
     };
 
-    var runSearch = function (term) {
+    var STOP = {the:1,and:1,for:1,with:1,game:1,games:1,online:1,free:1,play:1,html5:1,vs:1,my:1,new:1,super:1,adventure:1,world:1,simulator:1,sim:1,run:1};
+    var topTerms = function (idx) {
+      var freq = {};
+      idx.games.forEach(function (g) {
+        (g.title || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).forEach(function (w) {
+          if (w.length > 3 && !STOP[w]) freq[w] = (freq[w] || 0) + 1;
+        });
+      });
+      return Object.keys(freq).sort(function (x, y) { return freq[y] - freq[x]; }).slice(0, 10);
+    };
+
+    var showPopular = function () {
+      if (!popBox) return;
+      if (input.value.trim()) { popBox.hidden = true; return; }
+      loadIndex().then(function (idx) {
+        if (!idx) return;
+        if (popBox.getAttribute("data-ready")) { popBox.hidden = false; return; }
+        var terms = topTerms(idx);
+        popBox.innerHTML = '<span class="plabel">' + (LANG_EN ? "Popular searches:" : "أشهر عمليات البحث:") + '</span>' +
+          terms.map(function (t) { return '<button type="button" class="pchip" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join("");
+        popBox.setAttribute("data-ready", "1");
+        popBox.hidden = false;
+      });
+    };
+
+    var runSearch = function (term, keepCat) {
+      if (!keepCat) searchCat = "";
       if (!term) { restoreStatic(); return; }
       searching = true;
       loadIndex().then(function (idx) {
         if (!idx) return;
-        var hits = idx.games.filter(function (g) {
+        var all = idx.games.filter(function (g) {
           return (g.title + " " + (idx.cats[g.cat] || "")).toLowerCase().indexOf(term) !== -1;
-        }).slice(0, 60);
+        });
+        if (catBox) {
+          var counts = {};
+          all.forEach(function (g) { counts[g.cat] = (counts[g.cat] || 0) + 1; });
+          var catsIn = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x]; }).slice(0, 6);
+          if (catsIn.length > 1) {
+            catBox.innerHTML = catsIn.map(function (c) {
+              var on = c === searchCat ? " on" : "";
+              return '<button type="button" class="pchip' + on + '" data-cat="' + esc(c) + '">' +
+                esc(idx.cats[c] || c) + ' <span>' + counts[c] + '</span></button>';
+            }).join("");
+            catBox.hidden = false;
+          } else { catBox.hidden = true; catBox.innerHTML = ""; }
+        }
+        var hits = (searchCat ? all.filter(function (g) { return g.cat === searchCat; }) : all).slice(0, 60);
         grid.innerHTML = hits.map(function (g) { return cardHTML(g, idx.cats); }).join("");
         setCount(hits.length);
         if (emptyEl) emptyEl.hidden = hits.length !== 0;
@@ -173,29 +225,24 @@
         clearTimeout(t);
         t = setTimeout(function () { runSearch(term); }, 140);
         history.replaceState(null, "", term ? "/?q=" + encodeURIComponent(term) : "/");
+        showPopular();
       });
+      input.addEventListener("focus", showPopular);
       var form = $("#searchForm");
       if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
-    }
-
-    /* صف «كملت من هنا» */
-    var last = store.get().last;
-    if (resumeSec && resumeRow && last && last.id) {
-      loadIndex().then(function (idx) {
-        if (!idx) return;
-        var game = null;
-        for (var i = 0; i < idx.games.length; i++) {
-          if (idx.games[i].id === last.id) { game = idx.games[i]; break; }
-        }
-        if (!game) return;
-        resumeRow.innerHTML =
-          '<a class="resume-card" href="' + LANG_BASE + '/games/' + esc(game.id) + '/">' +
-          '<div class="resume-thumb"><img src="' + esc(game.thumb) + '" alt="' + esc(game.title) +
-          '" width="512" height="384" loading="lazy" decoding="async"></div>' +
-          '<div class="resume-txt"><b dir="ltr">' + esc(game.title) + '</b><small>' +
-          esc(idx.cats[game.cat] || "") + '</small></div>' +
-          '<span class="resume-go">' + LANG_TXT.resume + '</span></a>';
-        resumeSec.hidden = searching;
+      if (popBox) popBox.addEventListener("click", function (e) {
+        var b = e.target.closest(".pchip");
+        if (!b) return;
+        input.value = b.getAttribute("data-t");
+        runSearch(input.value.toLowerCase());
+        popBox.hidden = true;
+      });
+      if (catBox) catBox.addEventListener("click", function (e) {
+        var b = e.target.closest(".pchip");
+        if (!b) return;
+        var c = b.getAttribute("data-cat");
+        searchCat = (c === searchCat) ? "" : c;
+        runSearch(input.value.trim().toLowerCase(), true);
       });
     }
 

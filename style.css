@@ -325,3 +325,14 @@ img{max-width:100%}
 .player .loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0a0f0c;color:#eaf5ee;font-weight:800;font-size:14px;z-index:3;text-align:center;padding:16px}
 .player .loading .spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(60,240,124,.22);border-top-color:#3cf07c;animation:mlspin .8s linear infinite}
 @keyframes mlspin{to{transform:rotate(360deg)}}
+
+/* أشهر عمليات البحث + فلتر القسم جوه نتائج البحث */
+.popsearch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;padding:0 2px}
+.popsearch[hidden]{display:none}
+.popsearch .plabel{font-size:11.5px;font-weight:800;color:var(--dim)}
+.pchip{font:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:#16241b;color:#d8efe1;border:1px solid var(--line);cursor:pointer}
+.pchip:hover{border-color:rgba(60,240,124,.45);color:#fff}
+.pchip.on{background:#3cf07c;color:#0a0f0c;border-color:#3cf07c}
+.pchip span{opacity:.6;font-weight:700}
+.searchcats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.searchcats[hidden]{display:none}
