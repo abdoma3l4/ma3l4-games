@@ -96,10 +96,16 @@
   try{
     var pb = document.getElementById('playBtn');
     if(!pb) return;
-    var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
-    if(/^[A-Z0-9]{4,8}$/.test(room)){
+    // كل باراميترات اللينك (كود الغرفة، توكن المقعد t، اللغة) بتتمرر للعبة جوه الفريم
+    var qs = new URLSearchParams(location.search);
+    var room = (qs.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(/^[A-Z0-9]{4,8}$/.test(room)) qs.set('room', room);
+    var pass = new URLSearchParams();
+    qs.forEach(function(v, k){ if(k !== 'room' || /^[A-Z0-9]{4,8}$/.test(v)) pass.set(k, v); });
+    var extra = pass.toString();
+    if(extra){
       var src = pb.getAttribute('data-src') || '';
-      pb.setAttribute('data-src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'room=' + encodeURIComponent(room));
+      pb.setAttribute('data-src', src + (src.indexOf('?') < 0 ? '?' : '&') + extra);
     }
     // اللعبة تنزل كاملة لوحدها من غير ما حد يدوس «العب دلوقتي»
     window.addEventListener('load', function(){ setTimeout(function(){ pb.click(); }, 80); });
