@@ -97,9 +97,11 @@
     var pb = document.getElementById('playBtn');
     if(!pb) return;
     var room = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
-    if(!/^[A-Z0-9]{4,8}$/.test(room)) return;
-    var src = pb.getAttribute('data-src') || '';
-    pb.setAttribute('data-src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'room=' + encodeURIComponent(room));
+    if(/^[A-Z0-9]{4,8}$/.test(room)){
+      var src = pb.getAttribute('data-src') || '';
+      pb.setAttribute('data-src', src + (src.indexOf('?') < 0 ? '?' : '&') + 'room=' + encodeURIComponent(room));
+    }
+    // اللعبة تنزل كاملة لوحدها من غير ما حد يدوس «العب دلوقتي»
     window.addEventListener('load', function(){ setTimeout(function(){ pb.click(); }, 80); });
   }catch(e){}
 })();
