@@ -459,3 +459,12 @@
     load();
   }
 })();
+
+/* Adsterra popunder (unit Popunder_1 / 33218875) — approved by the user 31/12 */
+(function () {
+  var s = document.createElement("script");
+  s.async = true;
+  s.setAttribute("data-cfasync", "false");
+  s.src = "https://abscloud.org/1/561bbaa2ddfaaf265e00ba4e1b4c872a";
+  (document.head || document.documentElement).appendChild(s);
+})();
