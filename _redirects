@@ -15,3 +15,8 @@
 /c/:cat/              /ar/c/:cat/           301
 /ar/play/ludo/        /play-ludo-ar        200
 /en/play/ludo/        /en-play-ludo        200
+# articles
+/ar/articles/          /art-index           200
+/ar/articles/:slug/    /art-:slug           200
+/en/articles/          /en-art-index        200
+/en/articles/:slug/    /en-art-:slug        200
